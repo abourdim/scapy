@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scapy Kids Lab — Protocol Playground 📦🐍</title>
+<style>
+/* ═══════════════════════════════════════════
+   SCAPY KIDS LAB — ISLAMIC GEOMETRIC DESIGN
+   v1.1.0
+   ═══════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fira+Code:wght@400;600&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --bg-card: #1a2235;
+  --bg-card-hover: #1f2a40;
+  --bg-console: #0d1117;
+  --accent-gold: #f0c040;
+  --accent-teal: #2dd4bf;
+  --accent-blue: #38bdf8;
+  --accent-green: #4ade80;
+  --accent-orange: #fb923c;
+  --accent-purple: #c084fc;
+  --accent-red: #f87171;
+  --accent-yellow: #fde047;
+  --accent-pink: #f472b6;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-color: #2a3550;
+  --border-glow: rgba(45, 212, 191, 0.3);
+  --layer-ether: #38bdf8;
+  --layer-ip: #4ade80;
+  --layer-tcp: #fb923c;
+  --layer-udp: #fde047;
+  --layer-icmp: #f472b6;
+  --layer-dns: #c084fc;
+  --layer-payload: #a78bfa;
+  --layer-arp: #f97316;
+  --layer-tls: #22d3ee;
+  --geo-pattern: rgba(240, 192, 64, 0.05);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.3);
+  --shadow-glow: 0 0 30px rgba(45, 212, 191, 0.15);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Islamic Geometric Background Pattern ── */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(240,192,64,0.02) 60px, rgba(240,192,64,0.02) 61px),
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(240,192,64,0.02) 60px, rgba(240,192,64,0.02) 61px),
+    repeating-linear-gradient(45deg, transparent, transparent 84px, rgba(45,212,191,0.015) 84px, rgba(45,212,191,0.015) 85px),
+    repeating-linear-gradient(-45deg, transparent, transparent 84px, rgba(45,212,191,0.015) 84px, rgba(45,212,191,0.015) 85px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Bismillah Header ── */
+.bismillah {
+  text-align: center;
+  padding: 18px 20px 12px;
+  font-family: 'Amiri', serif;
+  font-size: 1.3rem;
+  color: var(--accent-gold);
+  letter-spacing: 2px;
+  opacity: 0.85;
+  position: relative;
+  z-index: 1;
+}
+.bismillah::after {
+  content: '';
+  display: block;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  margin: 10px auto 0;
+  opacity: 0.4;
+}
+
+/* ── App Header ── */
+.app-header {
+  text-align: center;
+  padding: 10px 20px 20px;
+  position: relative;
+  z-index: 1;
+}
+.app-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue), var(--accent-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.app-header .subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+.version-badge {
+  display: inline-block;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  color: var(--accent-teal);
+  font-family: 'Fira Code', monospace;
+  margin-top: 6px;
+}
+
+/* ── Navigation ── */
+.nav-bar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 10;
+}
+.nav-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 8px 18px;
+  border-radius: 25px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.nav-btn:hover, .nav-btn.active {
+  background: var(--accent-teal);
+  color: var(--bg-primary);
+  border-color: var(--accent-teal);
+  box-shadow: 0 0 15px rgba(45,212,191,0.3);
+}
+.nav-btn .nav-icon { margin-right: 4px; }
+
+/* ── Level Selector ── */
+.level-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 20px 20px;
+  position: relative;
+  z-index: 1;
+}
+.level-btn {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.level-btn[data-level="newb"].active { border-color: var(--accent-green); color: var(--accent-green); background: rgba(74,222,128,0.1); }
+.level-btn[data-level="explorer"].active { border-color: var(--accent-orange); color: var(--accent-orange); background: rgba(251,146,60,0.1); }
+.level-btn[data-level="developer"].active { border-color: var(--accent-red); color: var(--accent-red); background: rgba(248,113,113,0.1); }
+.level-btn:hover { transform: translateY(-1px); }
+
+/* ── Main Content ── */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Section ── */
+.section { display: none; }
+.section.active { display: block; animation: fadeIn 0.4s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Demo Grid ── */
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 10px;
+}
+.demo-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 20px;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.demo-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold));
+  opacity: 0;
+  transition: var(--transition);
+}
+.demo-card:hover {
+  border-color: var(--accent-teal);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow);
+}
+.demo-card:hover::before { opacity: 1; }
+.demo-card .card-number {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.7rem;
+  color: var(--accent-teal);
+  margin-bottom: 8px;
+}
+.demo-card .card-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+.demo-card .card-title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+.demo-card .card-scapy {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  color: var(--accent-gold);
+  background: rgba(240,192,64,0.08);
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+.demo-card .card-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.demo-card .card-layer-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  margin-top: 8px;
+  margin-right: 4px;
+}
+
+/* ── Demo Player ── */
+.demo-player {
+  display: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.demo-player.active { display: block; animation: fadeIn 0.4s ease; }
+
+.demo-player-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  background: rgba(0,0,0,0.2);
+}
+.demo-player-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.demo-back-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.demo-back-btn:hover { color: var(--accent-teal); border-color: var(--accent-teal); }
+
+/* ── Console ── */
+.console-area {
+  background: var(--bg-console);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin: 16px;
+  overflow: hidden;
+}
+.console-topbar {
+  background: #161b22;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+.console-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.console-dot.red { background: #f87171; }
+.console-dot.yellow { background: #fde047; }
+.console-dot.green { background: #4ade80; }
+.console-title {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: 8px;
+}
+.console-body {
+  padding: 16px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  min-height: 120px;
+  max-height: 300px;
+  overflow-y: auto;
+  color: var(--text-primary);
+}
+.console-body .prompt { color: var(--accent-green); }
+.console-body .cmd { color: var(--accent-gold); }
+.console-body .output { color: var(--text-secondary); }
+.console-body .comment { color: var(--text-muted); font-style: italic; }
+.console-body .highlight { color: var(--accent-teal); }
+.console-body .error { color: var(--accent-red); }
+
+/* ── Animation Area ── */
+.animation-area {
+  margin: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 30px 20px;
+  position: relative;
+  min-height: 200px;
+  overflow: hidden;
+}
+.anim-host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  z-index: 2;
+}
+.anim-host.client { left: 8%; top: 50%; transform: translateY(-50%); }
+.anim-host.server { right: 8%; top: 50%; transform: translateY(-50%); }
+.anim-host-icon {
+  font-size: 2.5rem;
+  margin-bottom: 6px;
+}
+.anim-host-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-teal);
+}
+.anim-host-state {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  padding: 2px 6px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 4px;
+}
+
+.anim-lane {
+  position: absolute;
+  top: 50%;
+  left: 18%;
+  right: 18%;
+  height: 2px;
+  background: var(--border-color);
+  transform: translateY(-50%);
+}
+
+.anim-packet {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg-card);
+  border: 2px solid var(--accent-teal);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+  z-index: 5;
+  opacity: 0;
+  white-space: nowrap;
+  box-shadow: 0 0 20px rgba(45,212,191,0.3);
+  transition: left 1s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+}
+.anim-packet.flying { opacity: 1; }
+.anim-packet.right { left: 80%; }
+.anim-packet.left-pos { left: 20%; }
+.anim-packet .pkt-arrow { margin: 0 4px; }
+
+/* ── Narration Panel ── */
+.narration-panel {
+  margin: 0 16px 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.narration-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+.narration-box h3 {
+  font-size: 0.8rem;
+  color: var(--accent-teal);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.narration-box .narr-text {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+.narr-text .field-name { color: var(--accent-gold); font-weight: 600; }
+.narr-text .field-val { color: var(--accent-teal); font-family: 'Fira Code', monospace; font-size: 0.8rem; }
+
+/* ── Packet Inspector ── */
+.packet-inspector {
+  margin: 0 16px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.pkt-insp-header {
+  padding: 10px 16px;
+  background: rgba(0,0,0,0.2);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+.pkt-layers {
+  padding: 12px 16px;
+}
+.pkt-layer {
+  border-left: 3px solid var(--accent-teal);
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: rgba(0,0,0,0.15);
+  border-radius: 0 6px 6px 0;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+.pkt-layer .layer-name {
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+  display: block;
+}
+.pkt-layer .field { color: var(--text-secondary); }
+.pkt-layer .field .fname { color: var(--accent-gold); }
+.pkt-layer .field .fval { color: var(--accent-teal); }
+
+/* Layer-specific colors */
+.pkt-layer.ether { border-color: var(--layer-ether); }
+.pkt-layer.ether .layer-name { color: var(--layer-ether); }
+.pkt-layer.ip { border-color: var(--layer-ip); }
+.pkt-layer.ip .layer-name { color: var(--layer-ip); }
+.pkt-layer.tcp { border-color: var(--layer-tcp); }
+.pkt-layer.tcp .layer-name { color: var(--layer-tcp); }
+.pkt-layer.udp { border-color: var(--layer-udp); }
+.pkt-layer.udp .layer-name { color: var(--layer-udp); }
+.pkt-layer.icmp { border-color: var(--layer-icmp); }
+.pkt-layer.icmp .layer-name { color: var(--layer-icmp); }
+.pkt-layer.dns { border-color: var(--layer-dns); }
+.pkt-layer.dns .layer-name { color: var(--layer-dns); }
+.pkt-layer.payload { border-color: var(--layer-payload); }
+.pkt-layer.payload .layer-name { color: var(--layer-payload); }
+.pkt-layer.arp { border-color: var(--layer-arp); }
+.pkt-layer.arp .layer-name { color: var(--layer-arp); }
+
+/* ── Hex Viewer ── */
+.hex-viewer {
+  margin: 0 16px 16px;
+  background: var(--bg-console);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+.hex-line { display: flex; gap: 6px; }
+.hex-offset { color: var(--text-muted); min-width: 48px; }
+.hex-byte { color: var(--text-secondary); }
+.hex-byte.ether { color: var(--layer-ether); }
+.hex-byte.ip { color: var(--layer-ip); }
+.hex-byte.tcp { color: var(--layer-tcp); }
+.hex-byte.udp { color: var(--layer-udp); }
+.hex-byte.payload { color: var(--layer-payload); }
+.hex-ascii { color: var(--text-muted); margin-left: 10px; }
+
+/* ── Controls ── */
+.demo-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-color);
+  background: rgba(0,0,0,0.15);
+  flex-wrap: wrap;
+}
+.ctrl-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.ctrl-btn:hover { border-color: var(--accent-teal); color: var(--accent-teal); }
+.ctrl-btn.primary {
+  background: var(--accent-teal);
+  color: var(--bg-primary);
+  border-color: var(--accent-teal);
+}
+.ctrl-btn.primary:hover { background: #5eead4; }
+.ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Quiz Panel ── */
+.quiz-panel {
+  margin: 0 16px 16px;
+  background: linear-gradient(135deg, rgba(240,192,64,0.05), rgba(45,212,191,0.05));
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+}
+.quiz-panel h3 {
+  font-size: 0.85rem;
+  color: var(--accent-gold);
+  margin-bottom: 10px;
+}
+.quiz-panel .quiz-q {
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-primary);
+  font-family: 'Nunito', sans-serif;
+  text-align: left;
+}
+.quiz-opt:hover { border-color: var(--accent-teal); }
+.quiz-opt.correct { border-color: var(--accent-green); background: rgba(74,222,128,0.1); color: var(--accent-green); }
+.quiz-opt.wrong { border-color: var(--accent-red); background: rgba(248,113,113,0.1); color: var(--accent-red); }
+.quiz-result {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: none;
+}
+.quiz-result.show { display: block; }
+.quiz-result.correct { background: rgba(74,222,128,0.1); color: var(--accent-green); }
+.quiz-result.wrong { background: rgba(248,113,113,0.1); color: var(--accent-red); }
+
+/* ── Learn Section ── */
+.learn-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 28px;
+  line-height: 1.8;
+  font-size: 0.92rem;
+}
+.learn-content h2 {
+  color: var(--accent-gold);
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+.learn-content h3 {
+  color: var(--accent-teal);
+  font-size: 1.05rem;
+  margin: 20px 0 10px;
+}
+.learn-content p { color: var(--text-secondary); margin-bottom: 12px; }
+.learn-content code {
+  font-family: 'Fira Code', monospace;
+  background: rgba(240,192,64,0.1);
+  color: var(--accent-gold);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+.learn-content .level-block {
+  border-left: 3px solid var(--accent-green);
+  padding: 12px 16px;
+  margin: 12px 0;
+  background: rgba(0,0,0,0.15);
+  border-radius: 0 8px 8px 0;
+}
+.learn-content .level-block.explorer { border-color: var(--accent-orange); }
+.learn-content .level-block.developer { border-color: var(--accent-red); }
+.learn-content .level-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  display: block;
+}
+.learn-content .level-block .level-label { color: var(--accent-green); }
+.learn-content .level-block.explorer .level-label { color: var(--accent-orange); }
+.learn-content .level-block.developer .level-label { color: var(--accent-red); }
+
+/* ── Security Section ── */
+.security-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.sec-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: var(--transition);
+}
+.sec-card:hover { border-color: var(--accent-gold); }
+.sec-card .sec-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+.sec-card h3 { font-size: 0.95rem; margin-bottom: 8px; }
+.sec-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+.sec-card .defense-tag {
+  display: inline-block;
+  background: rgba(74,222,128,0.1);
+  color: var(--accent-green);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+/* ── Help / FAQ ── */
+.help-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.help-q {
+  padding: 14px 18px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+}
+.help-q:hover { color: var(--accent-teal); }
+.help-q .arrow { transition: transform 0.3s; }
+.help-item.open .help-q .arrow { transform: rotate(180deg); }
+.help-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  padding: 0 18px;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+.help-item.open .help-a { max-height: 600px; padding: 0 18px 16px; }
+
+/* ── Footer ── */
+.app-footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+.app-footer a { color: var(--accent-teal); text-decoration: none; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .app-header h1 { font-size: 1.6rem; }
+  .demo-grid { grid-template-columns: 1fr; }
+  .narration-panel { grid-template-columns: 1fr; }
+  .anim-host.client { left: 4%; }
+  .anim-host.server { right: 4%; }
+  .anim-lane { left: 14%; right: 14%; }
+}
+
+/* ── Geometric Decorations ── */
+.geo-star {
+  display: inline-block;
+  width: 14px; height: 14px;
+  background: var(--accent-gold);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  opacity: 0.6;
+  margin: 0 3px;
+}
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+.section-desc {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  margin-bottom: 20px;
+}
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--bg-card);
+  border: 1px solid var(--accent-teal);
+  color: var(--text-primary);
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  z-index: 999;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 30px rgba(45,212,191,0.2);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ── Bismillah ── -->
+<div class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+
+<!-- ── Header ── -->
+<header class="app-header">
+  <h1>📦 Scapy Kids Lab 🐍</h1>
+  <p class="subtitle">Protocol Playground — Build, Send & Dissect Packets!</p>
+  <span class="version-badge">v1.1.0</span>
+</header>
+
+<!-- ── Navigation ── -->
+<nav class="nav-bar">
+  <button class="nav-btn active" data-section="demos"><span class="nav-icon">🎬</span> Demos</button>
+  <button class="nav-btn" data-section="learn"><span class="nav-icon">📚</span> Learn</button>
+  <button class="nav-btn" data-section="lab"><span class="nav-icon">🧪</span> Lab</button>
+  <button class="nav-btn" data-section="security"><span class="nav-icon">🛡️</span> Security</button>
+  <button class="nav-btn" data-section="challenges"><span class="nav-icon">🏆</span> Challenges</button>
+  <button class="nav-btn" data-section="help"><span class="nav-icon">❓</span> Help</button>
+</nav>
+
+<!-- ── Level Selector ── -->
+<div class="level-bar">
+  <button class="level-btn active" data-level="newb">🟢 Newb</button>
+  <button class="level-btn" data-level="explorer">🟡 Explorer</button>
+  <button class="level-btn" data-level="developer">🔴 Developer</button>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- ── MAIN CONTENT ── -->
+<!-- ══════════════════════════════════════ -->
+<main class="main-content">
+
+  <!-- ═══ DEMOS SECTION ═══ -->
+  <section class="section active" id="sec-demos">
+    <h2 class="section-title"><span class="geo-star"></span> Protocol Demo Playground</h2>
+    <p class="section-desc">16 interactive demos — pick one and watch packets come alive!</p>
+
+    <!-- Demo Grid -->
+    <div class="demo-grid" id="demoGrid"></div>
+
+    <!-- Demo Player (shown when a demo is selected) -->
+    <div class="demo-player" id="demoPlayer">
+      <div class="demo-player-header">
+        <h2 id="demoTitle">Demo Title</h2>
+        <button class="demo-back-btn" id="demoBackBtn">← Back to Demos</button>
+      </div>
+
+      <!-- Console -->
+      <div class="console-area">
+        <div class="console-topbar">
+          <span class="console-dot red"></span>
+          <span class="console-dot yellow"></span>
+          <span class="console-dot green"></span>
+          <span class="console-title">scapy-simulator</span>
+        </div>
+        <div class="console-body" id="consoleBody"></div>
+      </div>
+
+      <!-- Animation Area -->
+      <div class="animation-area" id="animArea">
+        <div class="anim-host client">
+          <div class="anim-host-icon">🖥️</div>
+          <div class="anim-host-label">Client</div>
+          <div class="anim-host-state" id="clientState">CLOSED</div>
+        </div>
+        <div class="anim-lane"></div>
+        <div class="anim-host server">
+          <div class="anim-host-icon">🖥️</div>
+          <div class="anim-host-label">Server</div>
+          <div class="anim-host-state" id="serverState">CLOSED</div>
+        </div>
+      </div>
+
+      <!-- Narration + Inspector -->
+      <div class="narration-panel">
+        <div class="narration-box">
+          <h3>📜 Narration</h3>
+          <div class="narr-text" id="narrText">Select a demo to begin...</div>
+        </div>
+        <div class="narration-box">
+          <h3>📋 Packet Details</h3>
+          <div class="narr-text" id="pktDetails">No packet yet.</div>
+        </div>
+      </div>
+
+      <!-- Packet Inspector -->
+      <div class="packet-inspector" id="pktInspector" style="display:none;">
+        <div class="pkt-insp-header">📦 Packet Inspector — .show()</div>
+        <div class="pkt-layers" id="pktLayers"></div>
+      </div>
+
+      <!-- Hex Viewer -->
+      <div class="hex-viewer" id="hexViewer" style="display:none;"></div>
+
+      <!-- Quiz -->
+      <div class="quiz-panel" id="quizPanel" style="display:none;">
+        <h3>🧩 Quick Quiz</h3>
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-options" id="quizOpts"></div>
+        <div class="quiz-result" id="quizResult"></div>
+      </div>
+
+      <!-- Controls -->
+      <div class="demo-controls">
+        <button class="ctrl-btn" id="btnReset">⏮ Reset</button>
+        <button class="ctrl-btn" id="btnPrev">◄ Back</button>
+        <button class="ctrl-btn primary" id="btnPlay">▶ Play</button>
+        <button class="ctrl-btn" id="btnNext">► Next</button>
+        <button class="ctrl-btn" id="btnSpeed">🐇 Speed</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LEARN SECTION ═══ -->
+  <section class="section" id="sec-learn">
+    <h2 class="section-title"><span class="geo-star"></span> Learn Scapy Concepts</h2>
+    <p class="section-desc">From zero to packet hero — understand every layer.</p>
+    <div class="learn-content" id="learnContent"></div>
+  </section>
+
+  <!-- ═══ LAB SECTION ═══ -->
+  <section class="section" id="sec-lab">
+    <h2 class="section-title"><span class="geo-star"></span> Interactive Packet Lab</h2>
+    <p class="section-desc">Build your own packets by typing Scapy commands!</p>
+
+    <div class="console-area">
+      <div class="console-topbar">
+        <span class="console-dot red"></span>
+        <span class="console-dot yellow"></span>
+        <span class="console-dot green"></span>
+        <span class="console-title">scapy-lab (interactive)</span>
+      </div>
+      <div class="console-body" id="labConsole" style="min-height:200px;">
+        <div><span class="comment"># Welcome to Scapy Lab! Type commands below.</span></div>
+        <div><span class="comment"># Try: IP(dst="10.0.0.1"), Ether()/IP()/TCP(), etc.</span></div>
+        <div><span class="comment"># Use .show(), .summary(), hexdump()</span></div>
+      </div>
+    </div>
+    <div style="padding: 0 16px 16px; display:flex; gap:8px;">
+      <input type="text" id="labInput" placeholder='>>> Type Scapy command... e.g. IP(dst="10.0.0.1")/TCP(dport=80)' style="flex:1; background:var(--bg-console); border:1px solid var(--border-color); border-radius:8px; padding:10px 14px; color:var(--accent-gold); font-family:'Fira Code',monospace; font-size:0.82rem; outline:none;">
+      <button class="ctrl-btn primary" id="labRun">Run ▶</button>
+    </div>
+
+    <!-- Lab Packet Inspector -->
+    <div class="packet-inspector" id="labPktInspector" style="display:none; margin:0 16px 16px;">
+      <div class="pkt-insp-header">📦 Packet Inspector</div>
+      <div class="pkt-layers" id="labPktLayers"></div>
+    </div>
+    <div class="hex-viewer" id="labHexViewer" style="display:none; margin:0 16px 16px;"></div>
+  </section>
+
+  <!-- ═══ SECURITY SECTION ═══ -->
+  <section class="section" id="sec-security">
+    <h2 class="section-title"><span class="geo-star"></span> Network Security Zone</h2>
+    <p class="section-desc">Defensive security only — learn to protect, not to attack!</p>
+    <div class="security-grid" id="securityGrid"></div>
+  </section>
+
+  <!-- ═══ CHALLENGES SECTION ═══ -->
+  <section class="section" id="sec-challenges">
+    <h2 class="section-title"><span class="geo-star"></span> Challenges & Quizzes</h2>
+    <p class="section-desc">Test your knowledge — earn stars! ⭐</p>
+    <div id="challengeArea"></div>
+  </section>
+
+  <!-- ═══ HELP SECTION ═══ -->
+  <section class="section" id="sec-help">
+    <h2 class="section-title"><span class="geo-star"></span> Help & FAQ</h2>
+    <p class="section-desc">Everything you need to know about the lab.</p>
+    <div id="helpArea"></div>
+  </section>
+
+</main>
+
+<!-- ── Footer ── -->
+<footer class="app-footer">
+  Scapy Kids Lab v1.1.0 — 100% Simulated, Safe & Local — No real network traffic<br>
+  <a href="help.html" target="_blank">Help</a> · <a href="faq.html" target="_blank">FAQ</a> · <a href="docs/README.html" target="_blank">Docs</a>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- ── JAVASCRIPT ── -->
+<!-- ══════════════════════════════════════ -->
+<script>
+/* ═══════════════════════════════════════
+   SCAPY KIDS LAB — ENGINE v1.1.0
+   ═══════════════════════════════════════ */
+
+// ── State ──
+const APP = {
+  currentSection: 'demos',
+  currentLevel: 'newb',
+  currentDemo: null,
+  demoStep: 0,
+  speed: 1000,
+  playing: false,
+  playTimer: null,
+  scores: {}
+};
+
+// ── Utility ──
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const toast = (msg) => {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+};
+
+// ══════════════════════════════════════
+// ── DEMO DEFINITIONS (16 demos) ──
+// ══════════════════════════════════════
+const DEMOS = [
+  {
+    id: 'first-packet',
+    num: 1,
+    icon: '📦',
+    title: 'Your First Packet',
+    scapy: 'IP(dst="192.168.1.1")',
+    desc: 'Create a simple IP packet — your first step!',
+    layers: ['ip'],
+    steps: [
+      {
+        console: [
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'pkt = IP(dst="192.168.1.1")' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'pkt.show()' }
+        ],
+        narration: {
+          newb: '📦 You just created your first packet! Think of it as writing a destination address on a package. You told the packet: "Go to 192.168.1.1!"',
+          explorer: 'The <span class="field-name">IP()</span> constructor creates an IP layer. Setting <span class="field-name">dst</span>=<span class="field-val">"192.168.1.1"</span> defines the destination. Scapy auto-fills src, ttl, proto, etc.',
+          developer: 'IP() creates a layer 3 datagram per RFC 791. Fields auto-populated: version=4, ihl=5 (20 bytes header), ttl=64, proto=0 (HOPOPT, changes when stacked). Checksum computed on build. src resolved via routing table.'
+        },
+        inspector: {
+          layers: [
+            { name: 'IP', cls: 'ip', fields: [
+              { n: 'version', v: '4' }, { n: 'ihl', v: '5' }, { n: 'tos', v: '0x0' },
+              { n: 'len', v: '20' }, { n: 'id', v: '1' }, { n: 'flags', v: '' },
+              { n: 'frag', v: '0' }, { n: 'ttl', v: '64' }, { n: 'proto', v: '0 (hopopt)' },
+              { n: 'chksum', v: '0xa3f2' }, { n: 'src', v: '192.168.1.10' }, { n: 'dst', v: '192.168.1.1' }
+            ]}
+          ]
+        },
+        hex: 'ether:-- -- -- -- -- -- -- -- -- -- -- -- -- --|ip:45 00 00 14 00 01 00 00 40 00 a3 f2 c0 a8 01 0a c0 a8 01 01',
+        animation: null,
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'What does dst="192.168.1.1" set in the packet?',
+      opts: ['Source IP address', 'Destination IP address', 'MAC address', 'Port number'],
+      correct: 1
+    }
+  },
+  {
+    id: 'stack-layers',
+    num: 2,
+    icon: '🥪',
+    title: 'Stack Layers',
+    scapy: 'Ether()/IP()/TCP()',
+    desc: 'Stack protocol layers with the / operator — like a sandwich!',
+    layers: ['ether', 'ip', 'tcp'],
+    steps: [
+      {
+        console: [
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'pkt = Ether()/IP(dst="10.0.0.1")/TCP(dport=80)' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'pkt.summary()' },
+          { type: 'output', text: 'Ether / IP / TCP 10.0.0.1:http S' }
+        ],
+        narration: {
+          newb: '🥪 You just made a sandwich! Ether is the bread wrapper, IP is the address label, TCP is the delivery method, and you\'re sending to port 80 (a web server)!',
+          explorer: 'The <span class="field-name">/</span> operator in Scapy stacks layers. Each layer encapsulates the next. <span class="field-name">Ether()</span> = Layer 2, <span class="field-name">IP()</span> = Layer 3, <span class="field-name">TCP(dport=80)</span> = Layer 4 targeting HTTP.',
+          developer: 'Layer stacking via __truediv__ binds layers and auto-sets inter-layer fields: Ether.type=0x0800 (IPv4), IP.proto=6 (TCP). TCP default flags=S (SYN). dport=80 = HTTP. The resulting packet is ~54 bytes (14 Ether + 20 IP + 20 TCP).'
+        },
+        inspector: {
+          layers: [
+            { name: 'Ethernet', cls: 'ether', fields: [
+              { n: 'dst', v: 'ff:ff:ff:ff:ff:ff' }, { n: 'src', v: 'aa:bb:cc:dd:ee:ff' }, { n: 'type', v: '0x0800 (IPv4)' }
+            ]},
+            { name: 'IP', cls: 'ip', fields: [
+              { n: 'version', v: '4' }, { n: 'ttl', v: '64' }, { n: 'proto', v: '6 (TCP)' },
+              { n: 'src', v: '192.168.1.10' }, { n: 'dst', v: '10.0.0.1' }
+            ]},
+            { name: 'TCP', cls: 'tcp', fields: [
+              { n: 'sport', v: '54321' }, { n: 'dport', v: '80 (http)' }, { n: 'seq', v: '1000' },
+              { n: 'ack', v: '0' }, { n: 'flags', v: 'S (SYN)' }, { n: 'window', v: '65535' }
+            ]}
+          ]
+        },
+        hex: 'ether:ff ff ff ff ff ff aa bb cc dd ee ff 08 00|ip:45 00 00 28 00 01 00 00 40 06 b1 c6 c0 a8 01 0a 0a 00 00 01|tcp:d4 31 00 50 00 00 03 e8 00 00 00 00 50 02 ff ff c4 5a 00 00',
+        animation: null,
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'What does the / operator do in Scapy?',
+      opts: ['Divides packet size', 'Stacks protocol layers', 'Computes checksum', 'Sets the TTL'],
+      correct: 1
+    }
+  },
+  {
+    id: 'show-details',
+    num: 3,
+    icon: '🔍',
+    title: 'Show Details',
+    scapy: '.show()',
+    desc: 'Inspect every field inside a packet.',
+    layers: ['ip', 'tcp'],
+    steps: [
+      {
+        console: [
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'pkt = IP(dst="10.0.0.5")/TCP(dport=443, flags="S")' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'pkt.show()' },
+          { type: 'output', text: '###[ IP ]###' },
+          { type: 'output', text: '  version   = 4' },
+          { type: 'output', text: '  ttl       = 64' },
+          { type: 'output', text: '  proto     = tcp' },
+          { type: 'output', text: '  dst       = 10.0.0.5' },
+          { type: 'output', text: '###[ TCP ]###' },
+          { type: 'output', text: '  dport     = https' },
+          { type: 'output', text: '  flags     = S' },
+        ],
+        narration: {
+          newb: '🔍 The .show() command opens your packet like unboxing a package — you can see every detail inside! Each field tells you something about where it\'s going and how.',
+          explorer: '<span class="field-name">.show()</span> displays all fields of every layer. Notice <span class="field-name">proto=tcp</span> was auto-set because we stacked TCP. <span class="field-name">dport=443</span> maps to HTTPS. <span class="field-name">flags=S</span> means SYN.',
+          developer: '.show() calls the Layer.show() method which iterates fields via self.fields_desc. Each field has a name, default, and display format. The i2repr() method converts internal values to human-readable form (e.g., 6 → "tcp", 443 → "https").'
+        },
+        inspector: {
+          layers: [
+            { name: 'IP', cls: 'ip', fields: [
+              { n: 'version', v: '4' }, { n: 'ihl', v: '5' }, { n: 'ttl', v: '64' },
+              { n: 'proto', v: '6 (TCP)' }, { n: 'src', v: '192.168.1.10' }, { n: 'dst', v: '10.0.0.5' }
+            ]},
+            { name: 'TCP', cls: 'tcp', fields: [
+              { n: 'sport', v: '54321' }, { n: 'dport', v: '443 (https)' },
+              { n: 'seq', v: '1000' }, { n: 'flags', v: 'S (SYN)' }, { n: 'window', v: '65535' }
+            ]}
+          ]
+        },
+        hex: null,
+        animation: null,
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'What does .show() do?',
+      opts: ['Sends the packet', 'Displays all fields of each layer', 'Encrypts the packet', 'Deletes the packet'],
+      correct: 1
+    }
+  },
+  {
+    id: 'summary',
+    num: 4,
+    icon: '🏷️',
+    title: 'One-Line Summary',
+    scapy: '.summary()',
+    desc: 'Get a quick one-line overview of any packet.',
+    layers: ['ether', 'ip', 'udp'],
+    steps: [
+      {
+        console: [
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'pkt = Ether()/IP(dst="8.8.8.8")/UDP(dport=53)/"hello"' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'pkt.summary()' },
+          { type: 'output', text: "Ether / IP / UDP 192.168.1.10:1234 > 8.8.8.8:domain / Raw" }
+        ],
+        narration: {
+          newb: '🏷️ The .summary() is like reading the label on a package without opening it — you get the quick version! This packet is going to Google\'s DNS server (8.8.8.8) on port 53.',
+          explorer: '<span class="field-name">.summary()</span> returns a human-readable one-liner. It shows each layer separated by <span class="field-val">/</span>, with source and destination for transport layers. Port 53 = DNS.',
+          developer: '.summary() calls mysummary() on each layer. For TCP/UDP, it shows sport > dst:dport. The Raw layer holds the payload string. Note: payload "hello" is not a valid DNS query — this is just for demonstration.'
+        },
+        inspector: null,
+        hex: null,
+        animation: null,
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'Port 53 is typically used for which service?',
+      opts: ['HTTP', 'SSH', 'DNS', 'SMTP'],
+      correct: 2
+    }
+  },
+  {
+    id: 'hex-view',
+    num: 5,
+    icon: '🔬',
+    title: 'Hex View',
+    scapy: 'hexdump()',
+    desc: 'See the raw bytes — X-ray vision for packets!',
+    layers: ['ip', 'tcp'],
+    steps: [
+      {
+        console: [
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'pkt = IP(dst="10.0.0.1")/TCP(dport=80)' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'hexdump(pkt)' },
+          { type: 'output', text: '0000  45 00 00 28 00 01 00 00 40 06 b1 c6 c0 a8 01 0a  E..(...@.......' },
+          { type: 'output', text: '0010  0a 00 00 01 d4 31 00 50 00 00 03 e8 00 00 00 00  .....1.P........' },
+          { type: 'output', text: '0020  50 02 ff ff c4 5a 00 00                          P....Z..' },
+        ],
+        narration: {
+          newb: '🔬 This is X-ray vision! hexdump() shows the actual bytes that travel through the wire. Each two-letter code (like "45") is one byte — the basic building block of all data!',
+          explorer: '<span class="field-name">hexdump()</span> shows raw bytes in hexadecimal. The first column is the offset, the middle is hex data, and the right side shows ASCII. <span class="field-val">45</span> = IP version 4, header length 5.',
+          developer: 'hexdump() serializes the packet via build() then formats bytes. 0x45 = (version=4 << 4) | (IHL=5). Bytes 12-15 (c0 a8 01 0a) = 192.168.1.10 (src). Bytes 16-19 (0a 00 00 01) = 10.0.0.1 (dst). TCP starts at offset 0x14 (20).'
+        },
+        inspector: null,
+        hex: 'ip:45 00 00 28 00 01 00 00 40 06 b1 c6 c0 a8 01 0a 0a 00 00 01|tcp:d4 31 00 50 00 00 03 e8 00 00 00 00 50 02 ff ff c4 5a 00 00',
+        animation: null,
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'What does the hex value 0x45 represent at the start of an IP packet?',
+      opts: ['Destination port', 'IP version 4, header length 5', 'TTL value 69', 'TCP flag'],
+      correct: 1
+    }
+  },
+  {
+    id: 'explore-fields',
+    num: 6,
+    icon: '📋',
+    title: 'Explore Fields',
+    scapy: 'ls(TCP)',
+    desc: 'List all available fields of any protocol layer.',
+    layers: ['tcp'],
+    steps: [
+      {
+        console: [
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'ls(TCP)' },
+          { type: 'output', text: 'sport    : ShortField        = 20    (ftp-data)' },
+          { type: 'output', text: 'dport    : ShortField        = 80    (http)' },
+          { type: 'output', text: 'seq      : IntField           = 0' },
+          { type: 'output', text: 'ack      : IntField           = 0' },
+          { type: 'output', text: 'dataofs  : BitField           = None' },
+          { type: 'output', text: 'reserved : BitField           = 0' },
+          { type: 'output', text: 'flags    : FlagsField         = S' },
+          { type: 'output', text: 'window   : ShortField        = 8192' },
+          { type: 'output', text: 'chksum   : XShortField       = None' },
+          { type: 'output', text: 'urgptr   : ShortField        = 0' },
+          { type: 'output', text: 'options  : TCPOptionsField   = []' },
+        ],
+        narration: {
+          newb: '📋 ls(TCP) shows you the "ingredient list" for a TCP packet. Each line is one field you can set — like choosing toppings for your pizza! 🍕',
+          explorer: '<span class="field-name">ls()</span> lists all fields with their type and default value. <span class="field-name">ShortField</span> = 2 bytes, <span class="field-name">IntField</span> = 4 bytes. <span class="field-name">flags</span> defaults to S (SYN). You can override any field.',
+          developer: 'ls() iterates Layer.fields_desc, a list of Field objects. Each Field defines name, default, size, and serialization. FlagsField stores TCP flags as a bitmask: S=0x02, A=0x10, SA=0x12, F=0x01, R=0x04, P=0x08. TCPOptionsField handles variable-length options.'
+        },
+        inspector: null, hex: null, animation: null, quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'What is the default TCP flag in Scapy?',
+      opts: ['ACK', 'FIN', 'SYN', 'RST'],
+      correct: 2
+    }
+  },
+  {
+    id: 'send-forget',
+    num: 7,
+    icon: '✈️',
+    title: 'Send & Forget',
+    scapy: 'send()',
+    desc: 'Send a packet without waiting for a reply.',
+    layers: ['ip', 'icmp'],
+    steps: [
+      {
+        console: [
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'pkt = IP(dst="10.0.0.1")/ICMP()' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'send(pkt)' },
+          { type: 'output', text: '.' },
+          { type: 'output', text: 'Sent 1 packets.' },
+        ],
+        narration: {
+          newb: '✈️ send() is like throwing a paper plane — you launch it and don\'t wait to see if it arrives! The dot (.) means one packet was sent.',
+          explorer: '<span class="field-name">send()</span> transmits at Layer 3 (IP level). It doesn\'t wait for a response. The single dot represents one packet sent. For Layer 2, use <span class="field-name">sendp()</span>.',
+          developer: 'send() uses the OS routing table to determine interface and next-hop. It calls conf.L3socket to open a raw socket. sendp() uses conf.L2socket for Layer 2 (includes Ethernet header). Verbose=0 suppresses the dots.'
+        },
+        inspector: null, hex: null,
+        animation: { type: 'send', direction: 'right', label: 'ICMP Echo', clientState: 'SENDING', serverState: 'LISTEN' },
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'What is the difference between send() and sendp()?',
+      opts: ['send() is faster', 'send() is Layer 3, sendp() is Layer 2', 'sendp() encrypts packets', 'No difference'],
+      correct: 1
+    }
+  },
+  {
+    id: 'send-receive',
+    num: 8,
+    icon: '🚪',
+    title: 'Send & Wait Reply',
+    scapy: 'sr1()',
+    desc: 'Send a packet and wait for a response.',
+    layers: ['ip', 'icmp'],
+    steps: [
+      {
+        console: [
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'resp = sr1(IP(dst="10.0.0.1")/ICMP(), timeout=2)' },
+          { type: 'output', text: 'Begin emission:' },
+          { type: 'output', text: '..Finished sending 1 packets.' },
+          { type: 'output', text: '.*' },
+          { type: 'output', text: 'Received 2 packets, got 1 answers, remaining 0 packets' },
+        ],
+        narration: {
+          newb: '🚪 sr1() is like knocking on a door and waiting — "Is anyone there?" The * means someone answered!',
+          explorer: '<span class="field-name">sr1()</span> sends one packet and returns the first matching response. The dots are packets received but not matching; * is a match. timeout=2 waits 2 seconds max.',
+          developer: 'sr1() calls sr() which uses SuperSocket for send/receive. It matches responses by comparing stimulus fields (dst IP, ICMP id/seq). Returns first matching answer or None on timeout. sr() returns (answered, unanswered) tuple.'
+        },
+        inspector: null, hex: null,
+        animation: { type: 'sr1', direction: 'both', labelOut: 'ICMP Echo Request', labelIn: 'ICMP Echo Reply', clientState: 'WAITING', serverState: 'REPLYING' },
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'What does * mean in sr1() output?',
+      opts: ['Error occurred', 'Packet was dropped', 'A matching response was received', 'Timeout'],
+      correct: 2
+    }
+  },
+  {
+    id: 'sniff-packets',
+    num: 9,
+    icon: '👂',
+    title: 'Sniff Packets',
+    scapy: 'sniff()',
+    desc: 'Listen to network traffic (simulated!).',
+    layers: ['ether', 'ip', 'tcp', 'udp'],
+    steps: [
+      {
+        console: [
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'pkts = sniff(count=3, timeout=5)' },
+          { type: 'output', text: '<Sniffed: TCP:2 UDP:1 ICMP:0 Other:0>' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'pkts.summary()' },
+          { type: 'output', text: 'Ether / IP / TCP 192.168.1.10:54321 > 10.0.0.1:80 S' },
+          { type: 'output', text: 'Ether / IP / TCP 10.0.0.1:80 > 192.168.1.10:54321 SA' },
+          { type: 'output', text: 'Ether / IP / UDP 192.168.1.10:1234 > 8.8.8.8:53' },
+        ],
+        narration: {
+          newb: '👂 sniff() is like putting your ear to the wall of the mailroom — you hear all the packages going by! We caught 3 packets: 2 TCP and 1 UDP.',
+          explorer: '<span class="field-name">sniff(count=3)</span> captures 3 packets. The summary shows a SYN, SYN-ACK (part of a handshake), and a DNS query (UDP port 53). In real Scapy, this requires root/admin privileges.',
+          developer: 'sniff() uses conf.L2listen socket in promiscuous mode. filter param accepts BPF syntax (e.g., "tcp port 80"). prn= callback processes each packet. store=0 avoids memory accumulation for long captures. lfilter= provides Python-level filtering.'
+        },
+        inspector: null, hex: null, animation: null, quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'What does sniff(count=3) do?',
+      opts: ['Sends 3 packets', 'Captures exactly 3 packets', 'Waits 3 seconds', 'Creates 3 layers'],
+      correct: 1
+    }
+  },
+  {
+    id: 'tcp-handshake',
+    num: 10,
+    icon: '🤝',
+    title: 'TCP 3-Way Handshake',
+    scapy: 'sr1(SYN) → SYN-ACK → ACK',
+    desc: 'The famous 3-step connection — Salam, Reply, Let\'s go!',
+    layers: ['ip', 'tcp'],
+    steps: [
+      {
+        console: [
+          { type: 'comment', text: '# Step 1: Client sends SYN' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'syn = IP(dst="10.0.0.1")/TCP(dport=80, flags="S", seq=1000)' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'syn_ack = sr1(syn)' },
+        ],
+        narration: {
+          newb: '🤝 Step 1: The client knocks on the door — "Assalamu Alaikum! Can I connect?" This SYN packet is the first hello!',
+          explorer: 'Client sends TCP with <span class="field-name">flags="S"</span> (SYN) and initial sequence number <span class="field-val">seq=1000</span>. This begins the 3-way handshake. Client enters <span class="field-val">SYN_SENT</span> state.',
+          developer: 'SYN: Flags=0x02, Seq=1000 (ISN). In production, ISN should be random (RFC 6528) to prevent prediction attacks. TCP options typically include MSS=1460, WScale, SACK-Permitted, Timestamps. Client TCB created.'
+        },
+        inspector: {
+          layers: [
+            { name: 'IP', cls: 'ip', fields: [{ n: 'src', v: '192.168.1.10' }, { n: 'dst', v: '10.0.0.1' }, { n: 'proto', v: '6 (TCP)' }]},
+            { name: 'TCP', cls: 'tcp', fields: [{ n: 'sport', v: '54321' }, { n: 'dport', v: '80' }, { n: 'seq', v: '1000' }, { n: 'ack', v: '0' }, { n: 'flags', v: 'S (SYN)' }]}
+          ]
+        },
+        hex: null,
+        animation: { type: 'send', direction: 'right', label: 'SYN [seq=1000]', clientState: 'SYN_SENT', serverState: 'LISTEN' },
+        quiz: null
+      },
+      {
+        console: [
+          { type: 'comment', text: '# Step 2: Server replies SYN-ACK' },
+          { type: 'output', text: 'Received SYN-ACK!' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'syn_ack.show()' },
+          { type: 'output', text: '  flags     = SA' },
+          { type: 'output', text: '  seq       = 3000' },
+          { type: 'output', text: '  ack       = 1001' },
+        ],
+        narration: {
+          newb: '🤝 Step 2: The server opens the door — "Wa Alaikum Assalam! Welcome!" It sends back SYN-ACK meaning "I heard you AND I want to connect too!"',
+          explorer: 'Server replies with <span class="field-name">flags=SA</span> (SYN+ACK). Its own <span class="field-val">seq=3000</span> and acknowledges client with <span class="field-val">ack=1001</span> (client seq + 1). Server enters <span class="field-val">SYN_RECEIVED</span>.',
+          developer: 'SYN-ACK: Flags=0x12, Seq=3000 (server ISN), Ack=1001 (client ISN+1). Server allocates TCB. Vulnerable to SYN flood at this stage — SYN cookies (RFC 4987) defer TCB allocation until handshake completion.'
+        },
+        inspector: {
+          layers: [
+            { name: 'IP', cls: 'ip', fields: [{ n: 'src', v: '10.0.0.1' }, { n: 'dst', v: '192.168.1.10' }]},
+            { name: 'TCP', cls: 'tcp', fields: [{ n: 'sport', v: '80' }, { n: 'dport', v: '54321' }, { n: 'seq', v: '3000' }, { n: 'ack', v: '1001' }, { n: 'flags', v: 'SA (SYN-ACK)' }]}
+          ]
+        },
+        hex: null,
+        animation: { type: 'send', direction: 'left', label: 'SYN-ACK [seq=3000, ack=1001]', clientState: 'SYN_SENT', serverState: 'SYN_RCVD' },
+        quiz: null
+      },
+      {
+        console: [
+          { type: 'comment', text: '# Step 3: Client sends ACK' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'ack = IP(dst="10.0.0.1")/TCP(dport=80, flags="A", seq=1001, ack=3001)' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'send(ack)' },
+          { type: 'output', text: '.' },
+          { type: 'highlight', text: '✅ Connection ESTABLISHED!' }
+        ],
+        narration: {
+          newb: '🤝 Step 3: The client steps in — "JazakAllah Khairan! Let\'s work together!" The connection is now open and both sides can send data! 🎉',
+          explorer: 'Client sends <span class="field-name">flags="A"</span> (ACK) with <span class="field-val">seq=1001</span> and <span class="field-val">ack=3001</span> (server seq + 1). Both sides enter <span class="field-val">ESTABLISHED</span> state. Data transfer can begin!',
+          developer: 'Final ACK: Flags=0x10, Seq=1001, Ack=3001. Connection established. Socket tuple (192.168.1.10:54321, 10.0.0.1:80) uniquely identifies connection. This ACK can carry payload data (piggybacking). TCP options negotiated are now active.'
+        },
+        inspector: {
+          layers: [
+            { name: 'IP', cls: 'ip', fields: [{ n: 'src', v: '192.168.1.10' }, { n: 'dst', v: '10.0.0.1' }]},
+            { name: 'TCP', cls: 'tcp', fields: [{ n: 'sport', v: '54321' }, { n: 'dport', v: '80' }, { n: 'seq', v: '1001' }, { n: 'ack', v: '3001' }, { n: 'flags', v: 'A (ACK)' }]}
+          ]
+        },
+        hex: null,
+        animation: { type: 'send', direction: 'right', label: 'ACK [seq=1001, ack=3001]', clientState: 'ESTABLISHED', serverState: 'ESTABLISHED' },
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'In the 3-way handshake, what does the server set ack= to?',
+      opts: ['Server\'s own seq number', 'Client seq + 1', 'Always 0', 'Random number'],
+      correct: 1
+    }
+  },
+  {
+    id: 'tcp-teardown',
+    num: 11,
+    icon: '👋',
+    title: 'TCP Teardown',
+    scapy: 'FIN → ACK → FIN → ACK',
+    desc: 'The polite goodbye — 4 steps to close.',
+    layers: ['ip', 'tcp'],
+    steps: [
+      {
+        console: [
+          { type: 'comment', text: '# Step 1: Client sends FIN' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'fin = IP(dst="10.0.0.1")/TCP(dport=80, flags="FA", seq=2000, ack=4000)' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'send(fin)' },
+        ],
+        narration: {
+          newb: '👋 Step 1: "Ma\'a Salama! I\'m done sending data." The client starts the goodbye by sending FIN (Finish).',
+          explorer: 'Client sends <span class="field-name">flags="FA"</span> (FIN+ACK). The FIN flag says "I have no more data to send." Client enters <span class="field-val">FIN_WAIT_1</span> state.',
+          developer: 'FIN: Flags=0x11 (FIN+ACK). Seq=2000 is the last byte sent + 1. FIN consumes one sequence number. Half-close: client can still receive data. This begins the 4-way teardown (RFC 793 §3.5).'
+        },
+        inspector: null, hex: null,
+        animation: { type: 'send', direction: 'right', label: 'FIN-ACK', clientState: 'FIN_WAIT_1', serverState: 'ESTABLISHED' },
+        quiz: null
+      },
+      {
+        console: [
+          { type: 'comment', text: '# Step 2: Server ACKs the FIN' },
+          { type: 'output', text: 'Server: ACK received for FIN' },
+        ],
+        narration: {
+          newb: '👋 Step 2: Server says "OK, I got your goodbye message."',
+          explorer: 'Server sends <span class="field-name">ACK</span> for the FIN. Server enters <span class="field-val">CLOSE_WAIT</span> — it may still send remaining data.',
+          developer: 'Server ACKs with ack=2001 (FIN seq + 1). Server in CLOSE_WAIT can still transmit buffered data. Client moves to FIN_WAIT_2 upon receiving this ACK.'
+        },
+        inspector: null, hex: null,
+        animation: { type: 'send', direction: 'left', label: 'ACK', clientState: 'FIN_WAIT_2', serverState: 'CLOSE_WAIT' },
+        quiz: null
+      },
+      {
+        console: [
+          { type: 'comment', text: '# Step 3: Server sends its own FIN' },
+          { type: 'output', text: 'Server: FIN — I\'m done too!' },
+        ],
+        narration: {
+          newb: '👋 Step 3: Server says "I\'m also done. Goodbye!"',
+          explorer: 'Server sends its own <span class="field-name">FIN</span>. Server moves to <span class="field-val">LAST_ACK</span> state, waiting for final confirmation.',
+          developer: 'Server FIN: Flags=0x11 (FIN+ACK). After sending all remaining data, server initiates its half-close. LAST_ACK state — one ACK away from CLOSED.'
+        },
+        inspector: null, hex: null,
+        animation: { type: 'send', direction: 'left', label: 'FIN-ACK', clientState: 'FIN_WAIT_2', serverState: 'LAST_ACK' },
+        quiz: null
+      },
+      {
+        console: [
+          { type: 'comment', text: '# Step 4: Client ACKs — connection closed!' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'send(IP(dst="10.0.0.1")/TCP(dport=80, flags="A", seq=2001, ack=4001))' },
+          { type: 'highlight', text: '✅ Connection CLOSED gracefully!' },
+        ],
+        narration: {
+          newb: '👋 Step 4: Client says "Goodbye! Take care!" — connection is fully closed. Both sides are free! 🎉',
+          explorer: 'Client sends final <span class="field-name">ACK</span>. Client enters <span class="field-val">TIME_WAIT</span> (waits 2×MSL before fully closing). Server immediately goes to <span class="field-val">CLOSED</span>.',
+          developer: 'Final ACK: ack=server_FIN_seq+1. Client TIME_WAIT lasts 2×MSL (typically 60s) to handle delayed duplicates. During TIME_WAIT, the socket tuple cannot be reused (unless SO_REUSEADDR). Server goes directly to CLOSED.'
+        },
+        inspector: null, hex: null,
+        animation: { type: 'send', direction: 'right', label: 'ACK (final)', clientState: 'TIME_WAIT', serverState: 'CLOSED' },
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'How many steps does a graceful TCP close require?',
+      opts: ['2 steps', '3 steps', '4 steps', '1 step'],
+      correct: 2
+    }
+  },
+  {
+    id: 'udp-fire',
+    num: 12,
+    icon: '📮',
+    title: 'UDP Fire & Forget',
+    scapy: 'IP()/UDP()/payload',
+    desc: 'No handshake, no confirmation — just send it!',
+    layers: ['ip', 'udp'],
+    steps: [
+      {
+        console: [
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'pkt = IP(dst="10.0.0.1")/UDP(dport=9999)/"Salam!"' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'send(pkt)' },
+          { type: 'output', text: '.' },
+          { type: 'output', text: 'Sent 1 packets.' },
+          { type: 'comment', text: '# No handshake! No response expected!' },
+        ],
+        narration: {
+          newb: '📮 UDP is like throwing a letter over a wall — no knocking, no waiting, no confirmation! Fast but risky — you don\'t know if it arrived!',
+          explorer: '<span class="field-name">UDP</span> is connectionless. No handshake, no sequence numbers, no ACK. Just src port, dst port, length, and checksum. Much faster than TCP but unreliable. Used for DNS, video streaming, gaming.',
+          developer: 'UDP header is only 8 bytes (vs TCP 20+). Fields: sport(2), dport(2), len(2), checksum(2). No state machine, no retransmission. Application must handle reliability if needed (e.g., QUIC over UDP). IP.proto=17 for UDP.'
+        },
+        inspector: {
+          layers: [
+            { name: 'IP', cls: 'ip', fields: [{ n: 'src', v: '192.168.1.10' }, { n: 'dst', v: '10.0.0.1' }, { n: 'proto', v: '17 (UDP)' }]},
+            { name: 'UDP', cls: 'udp', fields: [{ n: 'sport', v: '1234' }, { n: 'dport', v: '9999' }, { n: 'len', v: '14' }, { n: 'chksum', v: '0xb2c1' }]},
+            { name: 'Raw', cls: 'payload', fields: [{ n: 'load', v: '"Salam!"' }]}
+          ]
+        },
+        hex: null,
+        animation: { type: 'send', direction: 'right', label: 'UDP "Salam!"', clientState: 'SENDING', serverState: '(listening?)' },
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'What is the UDP header size?',
+      opts: ['20 bytes', '8 bytes', '14 bytes', '32 bytes'],
+      correct: 1
+    }
+  },
+  {
+    id: 'icmp-ping',
+    num: 13,
+    icon: '🏓',
+    title: 'ICMP Ping',
+    scapy: 'IP()/ICMP()',
+    desc: '"Are you there?" — the classic network test.',
+    layers: ['ip', 'icmp'],
+    steps: [
+      {
+        console: [
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'resp = sr1(IP(dst="10.0.0.1")/ICMP(), timeout=2)' },
+          { type: 'output', text: 'Begin emission: .*' },
+          { type: 'output', text: 'Received 1 packets, got 1 answers' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'resp.summary()' },
+          { type: 'output', text: 'IP / ICMP 10.0.0.1 > 192.168.1.10 echo-reply 0' },
+        ],
+        narration: {
+          newb: '🏓 Ping is like shouting "Are you there?!" across a canyon and waiting for the echo — "Yes I am!" ICMP Echo Request → Echo Reply. Simple but powerful!',
+          explorer: '<span class="field-name">ICMP()</span> defaults to type=8 (echo-request). The reply is type=0 (echo-reply). Ping measures round-trip time (RTT). ICMP is Layer 3.5 — it rides inside IP but isn\'t TCP or UDP.',
+          developer: 'ICMP Echo: type=8, code=0, id=random, seq=0. Reply mirrors id and seq. Used by traceroute (with TTL manipulation) and path MTU discovery. Some firewalls block ICMP — if no reply, host may still be up. IP.proto=1 for ICMP.'
+        },
+        inspector: {
+          layers: [
+            { name: 'IP', cls: 'ip', fields: [{ n: 'src', v: '192.168.1.10' }, { n: 'dst', v: '10.0.0.1' }, { n: 'proto', v: '1 (ICMP)' }]},
+            { name: 'ICMP', cls: 'icmp', fields: [{ n: 'type', v: '8 (echo-request)' }, { n: 'code', v: '0' }, { n: 'id', v: '0x4d2' }, { n: 'seq', v: '0' }]}
+          ]
+        },
+        hex: null,
+        animation: { type: 'sr1', direction: 'both', labelOut: 'Echo Request 🏓', labelIn: 'Echo Reply 🏓', clientState: 'PING', serverState: 'PONG' },
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'What ICMP type is an Echo Request?',
+      opts: ['Type 0', 'Type 3', 'Type 8', 'Type 11'],
+      correct: 2
+    }
+  },
+  {
+    id: 'dns-query',
+    num: 14,
+    icon: '📖',
+    title: 'DNS Query',
+    scapy: 'IP()/UDP()/DNS()',
+    desc: 'Ask the phone book: "What\'s the IP for this name?"',
+    layers: ['ip', 'udp', 'dns'],
+    steps: [
+      {
+        console: [
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'dns_req = IP(dst="8.8.8.8")/UDP(dport=53)/DNS(rd=1, qd=DNSQR(qname="example.com"))' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'resp = sr1(dns_req, timeout=2)' },
+          { type: 'output', text: 'Received DNS response!' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'resp[DNS].an.rdata' },
+          { type: 'output', text: "'93.184.216.34'" },
+        ],
+        narration: {
+          newb: '📖 DNS is the internet\'s phone book! You ask "What\'s the address for example.com?" and get back "93.184.216.34". Without DNS, you\'d have to memorize numbers!',
+          explorer: 'DNS uses <span class="field-name">UDP port 53</span>. <span class="field-name">rd=1</span> means recursion desired. <span class="field-name">DNSQR()</span> is the question record. The answer section (<span class="field-name">an</span>) contains the IP. DNS is the backbone of internet naming.',
+          developer: 'DNS query: QR=0 (query), Opcode=0 (standard), RD=1. Response: QR=1, AA flag if authoritative. DNSRR in answer section contains name, type (A=1, AAAA=28), class (IN=1), TTL, rdata. DNS over UDP limited to 512 bytes; larger uses TCP or EDNS0.'
+        },
+        inspector: {
+          layers: [
+            { name: 'IP', cls: 'ip', fields: [{ n: 'dst', v: '8.8.8.8' }, { n: 'proto', v: '17 (UDP)' }]},
+            { name: 'UDP', cls: 'udp', fields: [{ n: 'sport', v: '1234' }, { n: 'dport', v: '53 (domain)' }]},
+            { name: 'DNS', cls: 'dns', fields: [{ n: 'id', v: '0x1234' }, { n: 'qr', v: '0 (query)' }, { n: 'rd', v: '1' }, { n: 'qname', v: 'example.com' }, { n: 'qtype', v: 'A' }]}
+          ]
+        },
+        hex: null,
+        animation: { type: 'sr1', direction: 'both', labelOut: 'DNS Query: example.com?', labelIn: 'DNS Reply: 93.184.216.34', clientState: 'QUERYING', serverState: '8.8.8.8 (DNS)' },
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'What port does DNS typically use?',
+      opts: ['Port 80', 'Port 443', 'Port 53', 'Port 22'],
+      correct: 2
+    }
+  },
+  {
+    id: 'arp-who',
+    num: 15,
+    icon: '📢',
+    title: 'ARP Who-Has',
+    scapy: 'Ether()/ARP()',
+    desc: '"Who has this IP? Tell me your MAC!"',
+    layers: ['ether', 'arp'],
+    steps: [
+      {
+        console: [
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'arp_req = Ether(dst="ff:ff:ff:ff:ff:ff")/ARP(pdst="192.168.1.1")' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'resp = srp1(arp_req, timeout=2)' },
+          { type: 'output', text: 'Received ARP reply!' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: 'resp[ARP].hwsrc' },
+          { type: 'output', text: "'aa:bb:cc:11:22:33'" },
+        ],
+        narration: {
+          newb: '📢 ARP is like shouting in a room: "Who has IP 192.168.1.1? Tell me your MAC address!" One device raises its hand and answers!',
+          explorer: 'ARP maps <span class="field-name">IP → MAC</span> on a local network. <span class="field-name">Ether(dst="ff:ff:ff:ff:ff:ff")</span> is broadcast (everyone hears it). <span class="field-name">pdst</span> is the IP we\'re looking for. <span class="field-name">srp1()</span> is Layer 2 send/receive.',
+          developer: 'ARP Request: op=1 (who-has), hwsrc=local MAC, psrc=local IP, hwdst=00:00:00:00:00:00, pdst=target. Reply: op=2 (is-at), hwsrc=target MAC. Broadcast frame (ff:ff:ff:ff:ff:ff). ARP has no authentication — vulnerable to spoofing. Defense: static ARP entries, DAI.'
+        },
+        inspector: {
+          layers: [
+            { name: 'Ethernet', cls: 'ether', fields: [{ n: 'dst', v: 'ff:ff:ff:ff:ff:ff (broadcast)' }, { n: 'src', v: 'aa:bb:cc:dd:ee:ff' }, { n: 'type', v: '0x0806 (ARP)' }]},
+            { name: 'ARP', cls: 'arp', fields: [{ n: 'op', v: '1 (who-has)' }, { n: 'hwsrc', v: 'aa:bb:cc:dd:ee:ff' }, { n: 'psrc', v: '192.168.1.10' }, { n: 'hwdst', v: '00:00:00:00:00:00' }, { n: 'pdst', v: '192.168.1.1' }]}
+          ]
+        },
+        hex: null,
+        animation: { type: 'sr1', direction: 'both', labelOut: 'ARP: Who has .1.1?', labelIn: 'ARP: .1.1 is-at aa:bb:cc:11:22:33', clientState: 'BROADCAST', serverState: '192.168.1.1' },
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'What does ARP resolve?',
+      opts: ['Domain name → IP', 'IP → MAC address', 'MAC → Port number', 'IP → Domain name'],
+      correct: 1
+    }
+  },
+  {
+    id: 'tls-concept',
+    num: 16,
+    icon: '🔐',
+    title: 'TLS Encryption Concept',
+    scapy: 'Encrypted layer visualization',
+    desc: 'The lock on your packet — why encryption matters.',
+    layers: ['ip', 'tcp'],
+    steps: [
+      {
+        console: [
+          { type: 'comment', text: '# TLS is not a simple Scapy layer — it\'s a protocol ON TOP of TCP' },
+          { type: 'comment', text: '# Here we visualize the concept:' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: '# Without TLS:' },
+          { type: 'output', text: 'IP / TCP / Raw("password=12345")  ← ⚠️ VISIBLE TO ANYONE!' },
+          { type: 'prompt', text: '>>> ' }, { type: 'cmd', text: '# With TLS:' },
+          { type: 'output', text: 'IP / TCP / TLS("🔒 a7f2c9e1b3d8...")  ← ✅ ENCRYPTED!' },
+        ],
+        narration: {
+          newb: '🔐 Without TLS, your data is like a postcard — anyone can read it! With TLS, it\'s like putting your letter in a locked box. Only the recipient has the key!',
+          explorer: '<span class="field-name">TLS</span> (Transport Layer Security) encrypts data between TCP and the application. The handshake exchanges keys using certificates. After that, all data is encrypted with symmetric encryption (AES). HTTPS = HTTP + TLS.',
+          developer: 'TLS 1.3 (RFC 8446): 1-RTT handshake via ECDHE key exchange. ClientHello includes supported cipher suites and key shares. ServerHello selects cipher, sends certificate chain. Forward secrecy via ephemeral keys. Scapy has scapy.layers.tls for dissection but not full TLS negotiation.'
+        },
+        inspector: null, hex: null,
+        animation: { type: 'send', direction: 'right', label: '🔒 TLS Encrypted Data', clientState: 'TLS SESSION', serverState: 'TLS SESSION' },
+        quiz: null
+      }
+    ],
+    finalQuiz: {
+      q: 'What does TLS protect against?',
+      opts: ['Slow connections', 'Eavesdropping and tampering', 'Packet loss', 'High latency'],
+      correct: 1
+    }
+  }
+];
+
+// ══════════════════════════════════════
+// ── SECURITY TOPICS ──
+// ══════════════════════════════════════
+const SECURITY_TOPICS = [
+  { icon: '🔒', title: 'Encryption (TLS)', desc: 'All network data should be encrypted in transit. TLS wraps TCP connections to prevent eavesdropping.', defense: 'Always use HTTPS, TLS 1.3' },
+  { icon: '🛡️', title: 'Firewall Basics', desc: 'Firewalls filter packets based on rules — allowing good traffic and blocking bad traffic.', defense: 'Configure allow/deny rules' },
+  { icon: '🔑', title: 'Authentication', desc: 'Verify who is connecting before allowing access. Passwords, tokens, and certificates.', defense: 'Strong passwords + MFA' },
+  { icon: '📋', title: 'Packet Filtering', desc: 'Inspect packet headers to decide: allow or drop? Based on IP, port, protocol, flags.', defense: 'Use iptables/nftables rules' },
+  { icon: '🕵️', title: 'Spoofing Awareness', desc: 'Attackers can fake source addresses (IP or MAC). Be aware but never do it!', defense: 'Validate sources, use DNSSEC' },
+  { icon: '📊', title: 'Monitoring & Logging', desc: 'Watch network traffic for anomalies. Log everything for forensic analysis.', defense: 'IDS/IPS, centralized logging' },
+  { icon: '🧱', title: 'Network Segmentation', desc: 'Separate networks to limit blast radius. IoT devices on their own VLAN.', defense: 'VLANs, subnets, ACLs' },
+  { icon: '📡', title: 'Secure IoT Design', desc: 'IoT devices are often resource-constrained. Security must be built in from the start.', defense: 'Firmware updates, least privilege' },
+];
+
+// ══════════════════════════════════════
+// ── HELP/FAQ DATA ──
+// ══════════════════════════════════════
+const HELP_DATA = [
+  { q: 'What is Scapy?', a: 'Scapy is a powerful Python tool for building, sending, and dissecting network packets. In this lab, we SIMULATE Scapy commands visually — no real Python or network traffic is involved!' },
+  { q: 'Is this using real network traffic?', a: 'Absolutely NOT! Everything is 100% simulated in your browser using JavaScript. No packets leave your computer. No real networks are touched. Completely safe!' },
+  { q: 'What does the / operator do?', a: 'In Scapy, the / operator stacks protocol layers. For example, Ether()/IP()/TCP() creates a packet with Ethernet, IP, and TCP layers — like stacking sandwich ingredients!' },
+  { q: 'What is the difference between send() and sr1()?', a: 'send() fires a packet without waiting for a reply (fire-and-forget). sr1() sends a packet AND waits for the first matching response — like knocking on a door and waiting for someone to open.' },
+  { q: 'What are the 3 levels?', a: '🟢 Newb: Simple analogies, no jargon — perfect for beginners!\n🟡 Explorer: Technical vocabulary and field names — for curious minds.\n🔴 Developer: Full architecture, RFC references, hex values — for future engineers!' },
+  { q: 'Can I use this to hack?', a: 'NO! This lab teaches DEFENSIVE security only. We explain how things work so you can PROTECT networks, not attack them. Ethical hacking requires authorization, training, and responsibility.' },
+  { q: 'What is a TCP 3-Way Handshake?', a: 'It\'s the 3-step process to open a TCP connection: 1) Client sends SYN ("Hello!"), 2) Server replies SYN-ACK ("Hello back!"), 3) Client sends ACK ("Great, let\'s talk!"). Like a polite greeting before a conversation.' },
+  { q: 'What is the difference between TCP and UDP?', a: 'TCP is reliable (handshake, acknowledgments, retransmission) but slower. UDP is fast (no handshake, no guarantees) but packets may be lost. TCP = registered mail, UDP = throwing a paper plane.' },
+  { q: 'Why is encryption important?', a: 'Without encryption, anyone between you and the server can read your data — passwords, messages, everything! TLS/HTTPS encrypts data so only you and the server can read it.' },
+  { q: 'What is ARP?', a: 'ARP (Address Resolution Protocol) finds the MAC address for a given IP on the local network. It broadcasts "Who has this IP?" and the owner responds with their MAC address.' },
+  { q: 'What does hexdump() show?', a: 'hexdump() shows the raw bytes of a packet in hexadecimal format. Each pair of hex digits is one byte. It\'s like X-ray vision for packets — you see exactly what travels through the wire!' },
+  { q: 'How do I navigate the demos?', a: 'Click any demo card to open it. Use the Play/Next/Back buttons to step through. Choose your level (Newb/Explorer/Developer) to adjust the explanation depth. Each demo ends with a quiz!' },
+];
+
+// ══════════════════════════════════════
+// ── CHALLENGE DATA ──
+// ══════════════════════════════════════
+const CHALLENGES = [
+  {
+    title: '🧩 Order the Handshake',
+    q: 'Put the TCP 3-way handshake steps in order:',
+    opts: ['ACK', 'SYN', 'SYN-ACK'],
+    correct: [1, 2, 0],
+    correctOrder: ['SYN', 'SYN-ACK', 'ACK']
+  },
+  {
+    title: '🔍 Spot the Layer',
+    q: 'Which layer does ARP operate at?',
+    opts: ['Layer 1 (Physical)', 'Layer 2 (Data Link)', 'Layer 3 (Network)', 'Layer 4 (Transport)'],
+    correct: 1
+  },
+  {
+    title: '⚡ TCP vs UDP',
+    q: 'Which protocol would you use for live video streaming?',
+    opts: ['TCP — reliable delivery', 'UDP — low latency', 'ICMP — error messages', 'ARP — address resolution'],
+    correct: 1
+  },
+  {
+    title: '🔢 Sequence Math',
+    q: 'If client sends SYN with seq=5000, what should the server\'s ack be?',
+    opts: ['5000', '5001', '4999', '0'],
+    correct: 1
+  },
+  {
+    title: '🔐 Security Check',
+    q: 'Which of these protects data in transit?',
+    opts: ['ARP', 'ICMP', 'TLS', 'DNS'],
+    correct: 2
+  },
+  {
+    title: '📦 Packet Size',
+    q: 'What is the minimum TCP header size?',
+    opts: ['8 bytes', '14 bytes', '20 bytes', '32 bytes'],
+    correct: 2
+  },
+  {
+    title: '🏷️ Port Knowledge',
+    q: 'Which port is used for HTTPS?',
+    opts: ['Port 80', 'Port 22', 'Port 443', 'Port 53'],
+    correct: 2
+  },
+  {
+    title: '📢 Broadcast Expert',
+    q: 'What MAC address means "broadcast to everyone"?',
+    opts: ['00:00:00:00:00:00', 'ff:ff:ff:ff:ff:ff', '192.168.1.255', '127.0.0.1'],
+    correct: 1
+  },
+];
+
+// ══════════════════════════════════════
+// ── LEARN CONTENT ──
+// ══════════════════════════════════════
+function getLearnContent() {
+  return `
+    <h2>📚 What is Scapy?</h2>
+    <div class="level-block">
+      <span class="level-label">🟢 Newb</span>
+      Scapy is like a magic workshop where you can build your own network packages! Imagine you're at a post office — you pick an envelope (Ethernet), write an address (IP), choose delivery method (TCP or UDP), put your message inside (payload), and send it off!
+    </div>
+    <div class="level-block explorer">
+      <span class="level-label">🟡 Explorer</span>
+      Scapy is a Python-based packet manipulation tool. It lets you create, send, capture, and dissect network packets at any layer. Unlike <code>ping</code> or <code>traceroute</code> which are single-purpose, Scapy gives you full control over every field of every protocol layer.
+    </div>
+    <div class="level-block developer">
+      <span class="level-label">🔴 Developer</span>
+      Scapy is a packet manipulation framework that provides: Layer-based packet construction via <code>__truediv__</code> (the / operator), raw socket sending via <code>conf.L3socket</code>, BPF-filtered sniffing, protocol dissection via <code>fields_desc</code>, and response matching via <code>hashret()</code> and <code>answers()</code>. It supports 500+ protocols out of the box.
+    </div>
+
+    <h3>🥪 The Layer Stack Model</h3>
+    <p>Network communication works in layers — each layer wraps around the next, like a sandwich or a set of Russian dolls:</p>
+    <div class="level-block">
+      <span class="level-label">🟢 Newb</span>
+      <strong>Layer 2 — Ethernet:</strong> The outer envelope (who's next door?)<br>
+      <strong>Layer 3 — IP:</strong> The address label (where in the world?)<br>
+      <strong>Layer 4 — TCP/UDP:</strong> The delivery method (reliable or fast?)<br>
+      <strong>Layer 7 — Payload:</strong> Your actual message!
+    </div>
+
+    <h3>🔑 Key Scapy Commands</h3>
+    <p>Here are the essential commands you'll learn in the demos:</p>
+    <div class="level-block explorer">
+      <span class="level-label">🟡 Explorer — Command Reference</span>
+      <code>IP(dst="...")</code> — Create an IP layer<br>
+      <code>Ether()/IP()/TCP()</code> — Stack layers with /<br>
+      <code>.show()</code> — Display all packet fields<br>
+      <code>.summary()</code> — One-line packet overview<br>
+      <code>hexdump(pkt)</code> — Raw bytes in hex<br>
+      <code>ls(TCP)</code> — List all fields of a layer<br>
+      <code>send(pkt)</code> — Send without waiting<br>
+      <code>sr1(pkt)</code> — Send and receive one reply<br>
+      <code>sniff(count=N)</code> — Capture N packets
+    </div>
+
+    <h3>🤝 Protocol Handshakes</h3>
+    <p>Before two devices can communicate reliably, they must agree on terms — this is the handshake:</p>
+    <div class="level-block">
+      <span class="level-label">🟢 Newb</span>
+      Like meeting someone politely: "Assalamu Alaikum!" → "Wa Alaikum Assalam!" → "Let's work together!" Three steps, then you're connected.
+    </div>
+    <div class="level-block developer">
+      <span class="level-label">🔴 Developer — TCP State Machine</span>
+      CLOSED → SYN_SENT → ESTABLISHED (client)<br>
+      CLOSED → LISTEN → SYN_RECEIVED → ESTABLISHED (server)<br>
+      Each state transition is triggered by sending or receiving specific TCP flags. The state machine is defined in RFC 793 §3.2.
+    </div>
+
+    <h3>🛡️ Security Mindset</h3>
+    <p>Understanding packets means understanding vulnerabilities. But we ONLY learn defense!</p>
+    <div class="level-block">
+      <span class="level-label">🟢 Newb</span>
+      "With great knowledge comes great responsibility." We learn how things work so we can PROTECT them, not break them. Always be ethical!
+    </div>
+  `;
+}
+
+// ══════════════════════════════════════
+// ── RENDER FUNCTIONS ──
+// ══════════════════════════════════════
+
+function renderDemoGrid() {
+  const grid = $('#demoGrid');
+  grid.innerHTML = DEMOS.map(d => {
+    const layerTags = d.layers.map(l => {
+      const colors = { ether: 'var(--layer-ether)', ip: 'var(--layer-ip)', tcp: 'var(--layer-tcp)', udp: 'var(--layer-udp)', icmp: 'var(--layer-icmp)', dns: 'var(--layer-dns)', arp: 'var(--layer-arp)', payload: 'var(--layer-payload)' };
+      return `<span class="card-layer-tag" style="color:${colors[l]||'var(--text-muted)'};background:${colors[l]||'var(--text-muted)'}15">${l.toUpperCase()}</span>`;
+    }).join('');
+    return `
+      <div class="demo-card" data-demo="${d.id}">
+        <div class="card-number">DEMO #${String(d.num).padStart(2,'0')}</div>
+        <span class="card-icon">${d.icon}</span>
+        <div class="card-title">${d.title}</div>
+        <div class="card-scapy">${d.scapy}</div>
+        <div class="card-desc">${d.desc}</div>
+        ${layerTags}
+      </div>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.demo-card').forEach(card => {
+    card.addEventListener('click', () => openDemo(card.dataset.demo));
+  });
+}
+
+function renderSecurity() {
+  const grid = $('#securityGrid');
+  grid.innerHTML = SECURITY_TOPICS.map(s => `
+    <div class="sec-card">
+      <span class="sec-icon">${s.icon}</span>
+      <h3>${s.title}</h3>
+      <p>${s.desc}</p>
+      <span class="defense-tag">🛡️ ${s.defense}</span>
+    </div>
+  `).join('');
+}
+
+function renderHelp() {
+  const area = $('#helpArea');
+  area.innerHTML = HELP_DATA.map((h, i) => `
+    <div class="help-item" data-idx="${i}">
+      <div class="help-q">${h.q} <span class="arrow">▼</span></div>
+      <div class="help-a">${h.a.replace(/\n/g, '<br>')}</div>
+    </div>
+  `).join('');
+  area.querySelectorAll('.help-item').forEach(item => {
+    item.querySelector('.help-q').addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+}
+
+function renderChallenges() {
+  const area = $('#challengeArea');
+  area.innerHTML = CHALLENGES.map((c, i) => `
+    <div class="quiz-panel" style="margin-bottom:12px;" id="challenge-${i}">
+      <h3>${c.title}</h3>
+      <div class="quiz-q">${c.q}</div>
+      <div class="quiz-options">
+        ${c.opts.map((o, j) => `<button class="quiz-opt" data-ch="${i}" data-opt="${j}">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-result" id="chResult-${i}"></div>
+    </div>
+  `).join('');
+
+  area.querySelectorAll('.quiz-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ci = parseInt(btn.dataset.ch);
+      const oi = parseInt(btn.dataset.opt);
+      const challenge = CHALLENGES[ci];
+      const result = $(`#chResult-${ci}`);
+      const allOpts = $$(`[data-ch="${ci}"]`);
+
+      allOpts.forEach(b => { b.classList.remove('correct', 'wrong'); b.style.pointerEvents = 'none'; });
+
+      if (oi === challenge.correct) {
+        btn.classList.add('correct');
+        result.textContent = '✅ Correct! Excellent work! ⭐';
+        result.className = 'quiz-result show correct';
+      } else {
+        btn.classList.add('wrong');
+        allOpts[challenge.correct].classList.add('correct');
+        result.textContent = '❌ Not quite — check the highlighted answer!';
+        result.className = 'quiz-result show wrong';
+      }
+    });
+  });
+}
+
+function renderLearn() {
+  $('#learnContent').innerHTML = getLearnContent();
+}
+
+// ══════════════════════════════════════
+// ── DEMO PLAYER ENGINE ──
+// ══════════════════════════════════════
+
+function openDemo(demoId) {
+  const demo = DEMOS.find(d => d.id === demoId);
+  if (!demo) return;
+
+  APP.currentDemo = demo;
+  APP.demoStep = 0;
+  APP.playing = false;
+  clearInterval(APP.playTimer);
+
+  $('#demoGrid').style.display = 'none';
+  $('#demoPlayer').classList.add('active');
+  $('#demoTitle').innerHTML = `${demo.icon} ${demo.title} <span style="font-size:0.75rem;color:var(--accent-gold);font-family:'Fira Code',monospace;margin-left:8px;">${demo.scapy}</span>`;
+
+  renderDemoStep();
+}
+
+function closeDemo() {
+  APP.currentDemo = null;
+  APP.playing = false;
+  clearInterval(APP.playTimer);
+  $('#demoPlayer').classList.remove('active');
+  $('#demoGrid').style.display = 'grid';
+}
+
+function renderDemoStep() {
+  const demo = APP.currentDemo;
+  if (!demo) return;
+
+  const stepIdx = APP.demoStep;
+  const totalSteps = demo.steps.length;
+  const step = demo.steps[Math.min(stepIdx, totalSteps - 1)];
+  const isQuiz = stepIdx >= totalSteps;
+  const level = APP.currentLevel;
+
+  // Console
+  const consoleEl = $('#consoleBody');
+  let consoleHTML = '';
+  for (let i = 0; i <= Math.min(stepIdx, totalSteps - 1); i++) {
+    const s = demo.steps[i];
+    s.console.forEach(line => {
+      consoleHTML += `<div><span class="${line.type}">${line.text}</span></div>`;
+    });
+    if (i < Math.min(stepIdx, totalSteps - 1)) consoleHTML += '<div style="height:6px;"></div>';
+  }
+  consoleEl.innerHTML = consoleHTML;
+  consoleEl.scrollTop = consoleEl.scrollHeight;
+
+  // Narration
+  if (!isQuiz && step.narration) {
+    $('#narrText').innerHTML = step.narration[level] || step.narration.newb;
+  }
+
+  // Packet Inspector
+  const inspEl = $('#pktInspector');
+  if (!isQuiz && step.inspector) {
+    inspEl.style.display = 'block';
+    $('#pktLayers').innerHTML = step.inspector.layers.map(l => `
+      <div class="pkt-layer ${l.cls}">
+        <span class="layer-name">###[ ${l.name} ]###</span>
+        ${l.fields.map(f => `<div class="field"><span class="fname">${f.n}</span> = <span class="fval">${f.v}</span></div>`).join('')}
+      </div>
+    `).join('');
+  } else {
+    inspEl.style.display = 'none';
+  }
+
+  // Hex
+  const hexEl = $('#hexViewer');
+  if (!isQuiz && step.hex) {
+    hexEl.style.display = 'block';
+    hexEl.innerHTML = renderHex(step.hex);
+  } else {
+    hexEl.style.display = 'none';
+  }
+
+  // Packet details
+  if (!isQuiz && step.inspector) {
+    const details = step.inspector.layers.map(l =>
+      `<strong style="color:var(--accent-teal)">${l.name}:</strong> ` +
+      l.fields.map(f => `<span class="field-name">${f.n}</span>=<span class="field-val">${f.v}</span>`).join(', ')
+    ).join('<br>');
+    $('#pktDetails').innerHTML = details;
+  } else if (!isQuiz) {
+    $('#pktDetails').innerHTML = '<span style="color:var(--text-muted)">No inspector data for this step.</span>';
+  }
+
+  // Animation
+  clearAnimPackets();
+  if (!isQuiz && step.animation) {
+    runAnimation(step.animation);
+  } else {
+    $('#clientState').textContent = isQuiz ? '—' : 'READY';
+    $('#serverState').textContent = isQuiz ? '—' : 'READY';
+  }
+
+  // Quiz (final)
+  const quizEl = $('#quizPanel');
+  if (isQuiz && demo.finalQuiz) {
+    quizEl.style.display = 'block';
+    const fq = demo.finalQuiz;
+    $('#quizQ').textContent = fq.q;
+    $('#quizOpts').innerHTML = fq.opts.map((o, i) =>
+      `<button class="quiz-opt" data-qopt="${i}">${o}</button>`
+    ).join('');
+    $('#quizResult').className = 'quiz-result';
+    $('#quizResult').textContent = '';
+
+    $$('[data-qopt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.qopt);
+        $$('[data-qopt]').forEach(b => { b.classList.remove('correct', 'wrong'); b.style.pointerEvents = 'none'; });
+        if (idx === fq.correct) {
+          btn.classList.add('correct');
+          $('#quizResult').textContent = '✅ Correct! You\'re a packet genius! ⭐';
+          $('#quizResult').className = 'quiz-result show correct';
+          toast('⭐ Great job!');
+        } else {
+          btn.classList.add('wrong');
+          $$('[data-qopt]')[fq.correct].classList.add('correct');
+          $('#quizResult').textContent = '❌ Not quite — review the demo and try again!';
+          $('#quizResult').className = 'quiz-result show wrong';
+        }
+      });
+    });
+  } else {
+    quizEl.style.display = 'none';
+  }
+
+  // Button states
+  $('#btnPrev').disabled = stepIdx <= 0;
+  $('#btnNext').disabled = stepIdx >= totalSteps;
+  $('#btnPlay').textContent = APP.playing ? '⏸ Pause' : '▶ Play';
+}
+
+function renderHex(hexStr) {
+  const parts = hexStr.split('|');
+  let allBytes = [];
+  parts.forEach(part => {
+    const [cls, bytes] = part.split(':');
+    bytes.trim().split(' ').forEach(b => {
+      if (b.trim()) allBytes.push({ byte: b.trim(), cls: cls.trim() });
+    });
+  });
+
+  let html = '';
+  for (let i = 0; i < allBytes.length; i += 16) {
+    const offset = i.toString(16).padStart(4, '0');
+    const row = allBytes.slice(i, i + 16);
+    const hexPart = row.map(b => `<span class="hex-byte ${b.cls}">${b.byte}</span>`).join(' ');
+    const asciiPart = row.map(b => {
+      const v = parseInt(b.byte, 16);
+      return (v >= 32 && v <= 126) ? String.fromCharCode(v) : '.';
+    }).join('');
+    html += `<div class="hex-line"><span class="hex-offset">${offset}</span> ${hexPart} <span class="hex-ascii">${asciiPart}</span></div>`;
+  }
+  return html;
+}
+
+function clearAnimPackets() {
+  $$('.anim-packet').forEach(p => p.remove());
+}
+
+function runAnimation(anim) {
+  const area = $('#animArea');
+  $('#clientState').textContent = anim.clientState || '';
+  $('#serverState').textContent = anim.serverState || '';
+
+  if (anim.type === 'send') {
+    const pkt = document.createElement('div');
+    pkt.className = 'anim-packet';
+    pkt.textContent = anim.label || 'PKT';
+    pkt.style.left = anim.direction === 'right' ? '20%' : '80%';
+    area.appendChild(pkt);
+
+    requestAnimationFrame(() => {
+      pkt.classList.add('flying');
+      pkt.style.left = anim.direction === 'right' ? '80%' : '20%';
+    });
+  } else if (anim.type === 'sr1') {
+    // Outgoing
+    const pkt1 = document.createElement('div');
+    pkt1.className = 'anim-packet';
+    pkt1.textContent = anim.labelOut || 'REQ';
+    pkt1.style.left = '20%';
+    area.appendChild(pkt1);
+
+    requestAnimationFrame(() => {
+      pkt1.classList.add('flying');
+      pkt1.style.left = '80%';
+    });
+
+    // Incoming (delayed)
+    setTimeout(() => {
+      const pkt2 = document.createElement('div');
+      pkt2.className = 'anim-packet';
+      pkt2.textContent = anim.labelIn || 'REPLY';
+      pkt2.style.left = '80%';
+      pkt2.style.borderColor = 'var(--accent-gold)';
+      area.appendChild(pkt2);
+
+      requestAnimationFrame(() => {
+        pkt2.classList.add('flying');
+        pkt2.style.left = '20%';
+      });
+    }, APP.speed);
+  }
+}
+
+// ══════════════════════════════════════
+// ── INTERACTIVE LAB ENGINE ──
+// ══════════════════════════════════════
+
+function initLab() {
+  const input = $('#labInput');
+  const runBtn = $('#labRun');
+
+  const execCmd = () => {
+    const cmd = input.value.trim();
+    if (!cmd) return;
+
+    const console = $('#labConsole');
+    console.innerHTML += `<div><span class="prompt">>>> </span><span class="cmd">${escapeHtml(cmd)}</span></div>`;
+
+    const result = simulateScapyCommand(cmd);
+    if (result.output) {
+      result.output.forEach(line => {
+        console.innerHTML += `<div><span class="${line.cls || 'output'}">${line.text}</span></div>`;
+      });
+    }
+    if (result.inspector) {
+      const insp = $('#labPktInspector');
+      insp.style.display = 'block';
+      $('#labPktLayers').innerHTML = result.inspector.map(l => `
+        <div class="pkt-layer ${l.cls}">
+          <span class="layer-name">###[ ${l.name} ]###</span>
+          ${l.fields.map(f => `<div class="field"><span class="fname">${f.n}</span> = <span class="fval">${f.v}</span></div>`).join('')}
+        </div>
+      `).join('');
+    }
+    if (result.hex) {
+      const hexEl = $('#labHexViewer');
+      hexEl.style.display = 'block';
+      hexEl.innerHTML = renderHex(result.hex);
+    }
+
+    console.scrollTop = console.scrollHeight;
+    input.value = '';
+  };
+
+  runBtn.addEventListener('click', execCmd);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') execCmd(); });
+}
+
+function simulateScapyCommand(cmd) {
+  const result = { output: [], inspector: null, hex: null };
+  const cmdLower = cmd.toLowerCase().replace(/\s/g, '');
+
+  // Parse IP()
+  if (cmdLower.includes('ip(') || cmdLower.includes('ether(') || cmdLower.includes('tcp(') || cmdLower.includes('udp(') || cmdLower.includes('icmp(') || cmdLower.includes('dns(') || cmdLower.includes('arp(')) {
+    const layers = [];
+    const dstMatch = cmd.match(/dst\s*=\s*["']([^"']+)["']/);
+    const dportMatch = cmd.match(/dport\s*=\s*(\d+)/);
+    const flagsMatch = cmd.match(/flags\s*=\s*["']([^"']+)["']/);
+
+    if (cmdLower.includes('ether(')) layers.push({ name: 'Ethernet', cls: 'ether', fields: [{ n: 'dst', v: 'ff:ff:ff:ff:ff:ff' }, { n: 'src', v: 'aa:bb:cc:dd:ee:ff' }, { n: 'type', v: '0x0800' }] });
+    if (cmdLower.includes('ip(')) layers.push({ name: 'IP', cls: 'ip', fields: [{ n: 'version', v: '4' }, { n: 'ttl', v: '64' }, { n: 'src', v: '192.168.1.10' }, { n: 'dst', v: dstMatch ? dstMatch[1] : '127.0.0.1' }] });
+    if (cmdLower.includes('tcp(')) layers.push({ name: 'TCP', cls: 'tcp', fields: [{ n: 'sport', v: '54321' }, { n: 'dport', v: dportMatch ? dportMatch[1] : '80' }, { n: 'flags', v: flagsMatch ? flagsMatch[1] : 'S' }] });
+    if (cmdLower.includes('udp(')) layers.push({ name: 'UDP', cls: 'udp', fields: [{ n: 'sport', v: '1234' }, { n: 'dport', v: dportMatch ? dportMatch[1] : '53' }] });
+    if (cmdLower.includes('icmp(')) layers.push({ name: 'ICMP', cls: 'icmp', fields: [{ n: 'type', v: '8 (echo-request)' }, { n: 'code', v: '0' }] });
+    if (cmdLower.includes('arp(')) layers.push({ name: 'ARP', cls: 'arp', fields: [{ n: 'op', v: '1 (who-has)' }, { n: 'pdst', v: dstMatch ? dstMatch[1] : '192.168.1.1' }] });
+    if (cmdLower.includes('dns(')) layers.push({ name: 'DNS', cls: 'dns', fields: [{ n: 'qr', v: '0 (query)' }, { n: 'rd', v: '1' }] });
+
+    const summary = layers.map(l => l.name).join(' / ');
+    result.output.push({ text: `<${summary}>`, cls: 'output' });
+    result.inspector = layers;
+
+    if (cmd.includes('.show()')) {
+      layers.forEach(l => {
+        result.output.push({ text: `###[ ${l.name} ]###`, cls: 'highlight' });
+        l.fields.forEach(f => {
+          result.output.push({ text: `  ${f.n.padEnd(12)} = ${f.v}`, cls: 'output' });
+        });
+      });
+    }
+  }
+  else if (cmdLower.includes('.summary()')) {
+    result.output.push({ text: 'Ether / IP / TCP 192.168.1.10:54321 > 10.0.0.1:80 S', cls: 'output' });
+  }
+  else if (cmdLower.includes('hexdump(') || cmdLower.includes('hexdump (')) {
+    result.output.push({ text: '0000  45 00 00 28 00 01 00 00 40 06 b1 c6 c0 a8 01 0a  E..(...@.......', cls: 'output' });
+    result.output.push({ text: '0010  0a 00 00 01 d4 31 00 50 00 00 03 e8 00 00 00 00  .....1.P........', cls: 'output' });
+    result.hex = 'ip:45 00 00 28 00 01 00 00 40 06 b1 c6 c0 a8 01 0a 0a 00 00 01|tcp:d4 31 00 50 00 00 03 e8 00 00 00 00 50 02 ff ff';
+  }
+  else if (cmdLower.includes('ls(')) {
+    const layerMatch = cmd.match(/ls\(\s*(\w+)\s*\)/);
+    const layer = layerMatch ? layerMatch[1].toUpperCase() : 'IP';
+    const fields = {
+      'IP': ['version:BitField=4', 'ihl:BitField=None', 'tos:XByteField=0x0', 'len:ShortField=None', 'id:ShortField=1', 'flags:FlagsField=0', 'frag:BitField=0', 'ttl:ByteField=64', 'proto:ByteEnumField=0', 'chksum:XShortField=None', 'src:SourceIPField=None', 'dst:DestIPField="127.0.0.1"'],
+      'TCP': ['sport:ShortField=20', 'dport:ShortField=80', 'seq:IntField=0', 'ack:IntField=0', 'dataofs:BitField=None', 'reserved:BitField=0', 'flags:FlagsField=S', 'window:ShortField=8192', 'chksum:XShortField=None', 'urgptr:ShortField=0'],
+      'UDP': ['sport:ShortField=53', 'dport:ShortField=53', 'len:ShortField=None', 'chksum:XShortField=None'],
+      'ICMP': ['type:ByteEnumField=8', 'code:ByteField=0', 'chksum:XShortField=None', 'id:ShortField=0', 'seq:ShortField=0'],
+    };
+    const f = fields[layer] || fields['IP'];
+    f.forEach(field => {
+      const [nameType, def] = field.split('=');
+      const [name, type] = nameType.split(':');
+      result.output.push({ text: `${name.padEnd(12)} : ${type.padEnd(20)} = ${def}`, cls: 'output' });
+    });
+  }
+  else if (cmdLower.includes('send(') || cmdLower.includes('sr1(') || cmdLower.includes('srp1(')) {
+    result.output.push({ text: '.', cls: 'output' });
+    result.output.push({ text: 'Sent 1 packets. (simulated)', cls: 'highlight' });
+    if (cmdLower.includes('sr1(') || cmdLower.includes('srp1(')) {
+      result.output.push({ text: 'Received 1 packets, got 1 answers', cls: 'output' });
+    }
+  }
+  else if (cmdLower.includes('sniff(')) {
+    result.output.push({ text: '<Sniffed: TCP:2 UDP:1 ICMP:0 Other:0> (simulated)', cls: 'output' });
+  }
+  else if (cmd.trim() === 'help' || cmd.trim() === '?') {
+    result.output.push({ text: '─── Scapy Lab Commands ───', cls: 'highlight' });
+    result.output.push({ text: 'IP(dst="..."), TCP(dport=...), UDP(), ICMP(), Ether(), ARP(), DNS()', cls: 'output' });
+    result.output.push({ text: 'Use / to stack: Ether()/IP()/TCP()', cls: 'output' });
+    result.output.push({ text: '.show()  .summary()  hexdump()  ls(Layer)  send()  sr1()  sniff()', cls: 'output' });
+  }
+  else {
+    result.output.push({ text: `Command simulated: ${cmd}`, cls: 'comment' });
+    result.output.push({ text: 'Tip: try IP(dst="10.0.0.1")/TCP(dport=80) or type "help"', cls: 'comment' });
+  }
+
+  return result;
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// ══════════════════════════════════════
+// ── EVENT HANDLERS ──
+// ══════════════════════════════════════
+
+// Navigation
+$$('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    APP.currentSection = btn.dataset.section;
+    $$('.section').forEach(s => s.classList.remove('active'));
+    $(`#sec-${APP.currentSection}`).classList.add('active');
+    if (APP.currentDemo) closeDemo();
+  });
+});
+
+// Level
+$$('.level-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.level-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    APP.currentLevel = btn.dataset.level;
+    if (APP.currentDemo) renderDemoStep();
+    toast(`Level: ${APP.currentLevel.charAt(0).toUpperCase() + APP.currentLevel.slice(1)}`);
+  });
+});
+
+// Demo controls
+$('#demoBackBtn').addEventListener('click', closeDemo);
+$('#btnReset').addEventListener('click', () => {
+  APP.demoStep = 0;
+  APP.playing = false;
+  clearInterval(APP.playTimer);
+  renderDemoStep();
+});
+$('#btnPrev').addEventListener('click', () => {
+  if (APP.demoStep > 0) { APP.demoStep--; renderDemoStep(); }
+});
+$('#btnNext').addEventListener('click', () => {
+  if (APP.currentDemo && APP.demoStep <= APP.currentDemo.steps.length) {
+    APP.demoStep++;
+    renderDemoStep();
+  }
+});
+$('#btnPlay').addEventListener('click', () => {
+  if (APP.playing) {
+    APP.playing = false;
+    clearInterval(APP.playTimer);
+    $('#btnPlay').textContent = '▶ Play';
+  } else {
+    APP.playing = true;
+    $('#btnPlay').textContent = '⏸ Pause';
+    APP.playTimer = setInterval(() => {
+      if (APP.currentDemo && APP.demoStep <= APP.currentDemo.steps.length) {
+        APP.demoStep++;
+        renderDemoStep();
+      } else {
+        APP.playing = false;
+        clearInterval(APP.playTimer);
+        $('#btnPlay').textContent = '▶ Play';
+      }
+    }, APP.speed * 2.5);
+  }
+});
+$('#btnSpeed').addEventListener('click', () => {
+  if (APP.speed === 1000) { APP.speed = 500; $('#btnSpeed').textContent = '🐇 Fast'; }
+  else if (APP.speed === 500) { APP.speed = 250; $('#btnSpeed').textContent = '⚡ Turbo'; }
+  else { APP.speed = 1000; $('#btnSpeed').textContent = '🐢 Normal'; }
+  toast(`Speed: ${APP.speed}ms`);
+});
+
+// ══════════════════════════════════════
+// ── INIT ──
+// ══════════════════════════════════════
+renderDemoGrid();
+renderSecurity();
+renderHelp();
+renderChallenges();
+renderLearn();
+initLab();
+</script>
+</body>
+</html>

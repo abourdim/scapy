@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scapy Kids Lab — HOWTO</title>
+<style>
+body { font-family: 'Segoe UI', sans-serif; background: #0a0e1a; color: #e2e8f0; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.8; }
+h1 { color: #2dd4bf; border-bottom: 2px solid #2a3550; padding-bottom: 10px; }
+h2 { color: #f0c040; margin-top: 30px; }
+h3 { color: #38bdf8; }
+code { background: rgba(240,192,64,0.1); color: #f0c040; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+pre { background: #111827; border: 1px solid #2a3550; border-radius: 8px; padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #2a3550; padding: 10px; text-align: left; }
+th { background: #1a2235; color: #2dd4bf; }
+a { color: #2dd4bf; }
+blockquote { border-left: 3px solid #f0c040; padding-left: 16px; color: #94a3b8; }
+strong { color: #e2e8f0; }
+em { color: #94a3b8; }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+.bismillah { text-align: center; font-size: 1.3rem; color: #f0c040; opacity: 0.8; margin-bottom: 20px; font-family: serif; }
+</style>
+</head>
+<body>
+<div class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+<h1>📖 Scapy Kids Lab — HOWTO Guide</h1>
+<br>
+<blockquote>Step-by-step installation and usage instructions.</blockquote>
+<br>
+<h2>Installation</h2>
+<br>
+<h3>Prerequisites</h3>
+<li>Any modern web browser (Chrome, Firefox, Edge, Safari)</li>
+<li>No Python, no Node.js, no server required!</li>
+<br>
+<h3>Steps</h3>
+<br>
+1. <strong>Download</strong> the <code>scapy-kids-lab-v1.1.0.zip</code> file
+2. <strong>Extract</strong> the ZIP to any folder on your computer
+3. <strong>Open</strong> <code>index.html</code> by double-clicking it or right-click → Open With → Browser
+4. <strong>Done!</strong> The app loads instantly.
+<br>
+<h3>Offline Usage</h3>
+The app works offline except for Google Fonts (decorative only). All functionality is self-contained.
+<br>
+---
+<br>
+<h2>How to Use</h2>
+<br>
+<h3>Navigation</h3>
+<li>Click the top navigation buttons: <strong>Demos</strong>, <strong>Learn</strong>, <strong>Lab</strong>, <strong>Security</strong>, <strong>Challenges</strong>, <strong>Help</strong></li>
+<li>Each section focuses on a different aspect of packet learning</li>
+<br>
+<h3>Choosing Your Level</h3>
+<li>Click <strong>🟢 Newb</strong> for simple analogies (ages 8+)</li>
+<li>Click <strong>🟡 Explorer</strong> for technical vocabulary (ages 12+)</li>
+<li>Click <strong>🔴 Developer</strong> for deep architecture (advanced)</li>
+<li>Switch levels anytime — all demos adapt instantly</li>
+<br>
+<h3>Playing a Demo</h3>
+1. Go to the <strong>Demos</strong> section
+2. Click any demo card (e.g., "TCP 3-Way Handshake")
+3. Use controls at the bottom:
+   - <strong>▶ Play</strong> — Auto-advance through steps
+   - <strong>► Next</strong> — Manual step forward
+   - <strong>◄ Back</strong> — Go to previous step
+   - <strong>⏮ Reset</strong> — Start over
+   - <strong>🐇 Speed</strong> — Toggle animation speed
+4. Watch the console, animation, packet inspector, and narration update
+5. Complete the quiz at the end of each demo!
+<br>
+<h3>Using the Lab</h3>
+1. Go to the <strong>Lab</strong> section
+2. Type a Scapy command in the input field, e.g.:
+   - <code>IP(dst="10.0.0.1")/TCP(dport=80)</code>
+   - <code>ls(TCP)</code>
+   - <code>hexdump(pkt)</code>
+3. Press <strong>Run ▶</strong> or hit Enter
+4. See the simulated output, packet inspector, and hex view
+<br>
+<h3>Lab Commands Reference</h3>
+| Command | Example |
+|---------|---------|
+| Create packet | <code>IP(dst="10.0.0.1")/TCP(dport=80)</code> |
+| Show fields | <code>IP(dst="10.0.0.1").show()</code> |
+| List layer fields | <code>ls(TCP)</code> or <code>ls(IP)</code> |
+| Hex dump | <code>hexdump(pkt)</code> |
+| Send packet | <code>send(pkt)</code> |
+| Send & receive | <code>sr1(pkt)</code> |
+| Sniff | <code>sniff(count=3)</code> |
+| Help | <code>help</code> |
+<br>
+<h3>Challenges</h3>
+1. Go to the <strong>Challenges</strong> section
+2. Read each question carefully
+3. Click your answer
+4. Green = correct ✅, Red = wrong ❌
+5. Review the correct answer and learn!
+<br>
+---
+<br>
+<h2>Troubleshooting</h2>
+<br>
+| Problem | Solution |
+|---------|----------|
+| Page is blank | Ensure you opened <code>index.html</code> directly in a browser |
+| Fonts look different | You may be offline — app uses fallback fonts |
+| Animations too fast/slow | Click the Speed button to adjust |
+| Console not responding | Type <code>help</code> to see available commands |
+| Demo won't play | Click Reset, then Play again |
+<br>
+---
+<br>
+<h2>Tips for Educators</h2>
+<br>
+<li>Start students at <strong>Newb</strong> level, progress to <strong>Explorer</strong> as they gain confidence</li>
+<li>Use the <strong>TCP Handshake demo</strong> (#10) as the main teaching moment</li>
+<li>The <strong>Lab</strong> section is great for free exploration</li>
+<li><strong>Challenges</strong> work well as assessment tools</li>
+<li>Print the <strong>Glossary</strong> from the Help page for reference cards</li>
+<br>
+---
+<br>
+<em>Scapy Kids Lab v1.1.0</em>
+<p style="text-align:center; color:#64748b; margin-top:40px;">Scapy Kids Lab v1.1.0 — <a href="../index.html">Back to App</a></p>
+</body>
+</html>

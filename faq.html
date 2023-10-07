@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scapy Kids Lab — FAQ</title>
+<style>
+body { font-family: 'Segoe UI', sans-serif; background: #0a0e1a; color: #e2e8f0; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.8; }
+h1 { color: #2dd4bf; border-bottom: 2px solid #2a3550; padding-bottom: 10px; }
+.bismillah { text-align: center; font-size: 1.3rem; color: #f0c040; opacity: 0.8; margin-bottom: 20px; font-family: serif; }
+.faq { background: #1a2235; border: 1px solid #2a3550; border-radius: 12px; margin: 12px 0; overflow: hidden; }
+.faq-q { padding: 16px 20px; cursor: pointer; font-weight: 700; font-size: 0.95rem; }
+.faq-q:hover { color: #2dd4bf; }
+.faq-a { padding: 0 20px 16px; color: #94a3b8; font-size: 0.9rem; }
+a { color: #2dd4bf; }
+code { background: rgba(240,192,64,0.1); color: #f0c040; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+</style>
+</head>
+<body>
+<div class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+<h1>❓ Frequently Asked Questions</h1>
+
+<div class="faq">
+<div class="faq-q">Q: Is this real Scapy / Python?</div>
+<div class="faq-a">No! This is a JavaScript simulation that mimics Scapy commands visually. No real Python runs. No real packets are created or sent. Everything stays in your browser.</div>
+</div>
+
+<div class="faq">
+<div class="faq-q">Q: Does this app connect to the internet?</div>
+<div class="faq-a">Only to load fonts. The app itself is 100% local — no tracking, no analytics, no cookies, no external API calls. Your data stays with you.</div>
+</div>
+
+<div class="faq">
+<div class="faq-q">Q: What age is this for?</div>
+<div class="faq-a">The Newb level is designed for ages 8+. Explorer level suits ages 12+. Developer level is for advanced learners and young engineers. Adults can enjoy it too!</div>
+</div>
+
+<div class="faq">
+<div class="faq-q">Q: Can I learn real Scapy from this?</div>
+<div class="faq-a">Yes! The commands, concepts, and output formats mirror real Scapy. When you're ready for the real thing, install Python and Scapy on your computer and practice on YOUR OWN network (with permission).</div>
+</div>
+
+<div class="faq">
+<div class="faq-q">Q: Can I use this to hack networks?</div>
+<div class="faq-a">Absolutely NOT. This lab teaches defensive security only. Real hacking without authorization is illegal and unethical. We teach you to PROTECT, not to attack.</div>
+</div>
+
+<div class="faq">
+<div class="faq-q">Q: What is the / operator in Scapy?</div>
+<div class="faq-a">The / operator stacks protocol layers. <code>Ether()/IP()/TCP()</code> creates a packet with Ethernet wrapping IP wrapping TCP — like nesting envelopes inside each other.</div>
+</div>
+
+<div class="faq">
+<div class="faq-q">Q: Why are there 3 levels?</div>
+<div class="faq-a">Because everyone learns differently! Newb uses fun analogies. Explorer introduces real terms. Developer goes deep into architecture. You can switch anytime!</div>
+</div>
+
+<div class="faq">
+<div class="faq-q">Q: What is a TCP 3-Way Handshake?</div>
+<div class="faq-a">The 3-step greeting before a TCP connection: 1) SYN — "Hello!" 2) SYN-ACK — "Hello back!" 3) ACK — "Let's talk!" Check Demo #10 for the full animation!</div>
+</div>
+
+<div class="faq">
+<div class="faq-q">Q: Why does the hex view have different colors?</div>
+<div class="faq-a">Each color represents a different protocol layer. Blue = Ethernet, Green = IP, Orange = TCP, Yellow = UDP, Purple = Payload. This helps you see where each layer begins and ends in raw bytes.</div>
+</div>
+
+<div class="faq">
+<div class="faq-q">Q: How do I install this app?</div>
+<div class="faq-a">Just open <code>index.html</code> in any modern web browser! No server, no installation, no dependencies. See the HOWTO document for details.</div>
+</div>
+
+<div class="faq">
+<div class="faq-q">Q: Can I use this offline?</div>
+<div class="faq-a">Almost! The app loads Google Fonts from the internet. If you're fully offline, it will use fallback system fonts. All functionality works offline.</div>
+</div>
+
+<div class="faq">
+<div class="faq-q">Q: Who made this?</div>
+<div class="faq-a">Scapy Kids Lab was designed as an educational tool with Islamic values, privacy-first design, and a commitment to ethical teaching.</div>
+</div>
+
+<p style="text-align:center; color:#64748b; margin-top:40px;">Scapy Kids Lab v1.1.0 — <a href="index.html">Back to App</a></p>
+</body>
+</html>

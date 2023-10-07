@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scapy Kids Lab — README</title>
+<style>
+body { font-family: 'Segoe UI', sans-serif; background: #0a0e1a; color: #e2e8f0; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.8; }
+h1 { color: #2dd4bf; border-bottom: 2px solid #2a3550; padding-bottom: 10px; }
+h2 { color: #f0c040; margin-top: 30px; }
+h3 { color: #38bdf8; }
+code { background: rgba(240,192,64,0.1); color: #f0c040; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+pre { background: #111827; border: 1px solid #2a3550; border-radius: 8px; padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #2a3550; padding: 10px; text-align: left; }
+th { background: #1a2235; color: #2dd4bf; }
+a { color: #2dd4bf; }
+blockquote { border-left: 3px solid #f0c040; padding-left: 16px; color: #94a3b8; }
+strong { color: #e2e8f0; }
+em { color: #94a3b8; }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+.bismillah { text-align: center; font-size: 1.3rem; color: #f0c040; opacity: 0.8; margin-bottom: 20px; font-family: serif; }
+</style>
+</head>
+<body>
+<div class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+<h1>📦🐍 Scapy Kids Lab — Protocol Playground</h1>
+<br>
+<blockquote>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</blockquote>
+<br>
+<h2>Overview</h2>
+<br>
+<strong>Scapy Kids Lab</strong> is an interactive educational web app that teaches kids (and adults!) network packet fundamentals through a visual simulation inspired by Python's Scapy library.
+<br>
+<strong>Version:</strong> 1.1.0  
+<strong>License:</strong> Educational Use
+<br>
+<h2>Features</h2>
+<br>
+<li><strong>16 Interactive Protocol Demos</strong> — TCP Handshake, UDP, ICMP Ping, DNS, ARP, TLS, and more</li>
+<li><strong>Simulated Scapy Console</strong> — Type commands like <code>IP(dst="10.0.0.1")/TCP(dport=80)</code> and see results</li>
+<li><strong>Visual Packet Builder</strong> — Watch packets fly between hosts with animated diagrams</li>
+<li><strong>Packet Inspector</strong> — See every field of every layer, color-coded</li>
+<li><strong>Hex Viewer</strong> — Raw bytes with layer highlighting</li>
+<li><strong>3-Level System</strong> — Newb (analogies) → Explorer (technical) → Developer (architecture)</li>
+<li><strong>Security Zone</strong> — Defensive-only cybersecurity education</li>
+<li><strong>Challenges & Quizzes</strong> — Test your knowledge, earn stars</li>
+<li><strong>Trilingual Design</strong> — Supports AR/EN/FR concepts</li>
+<li><strong>Islamic Geometric Design</strong> — Elegant, respectful, culturally inclusive</li>
+<li><strong>100% Local</strong> — No server, no tracking, no cookies, no real network traffic</li>
+<li><strong>Privacy-First</strong> — Everything runs in your browser</li>
+<br>
+<h2>Quick Start</h2>
+<br>
+1. Download or extract <code>scapy-kids-lab-v1.1.0.zip</code>
+2. Open <code>index.html</code> in any modern web browser
+3. That's it! No installation, no server, no dependencies.
+<br>
+<h2>File Structure</h2>
+<br>
+<code></code>`
+scapy-kids-lab-v1.1.0/
+├── index.html          ← Main application
+├── help.html           ← Help & glossary page
+├── faq.html            ← Frequently asked questions
+└── docs/
+    ├── README.md       ← This file
+    ├── README.html     ← HTML version
+    ├── HOWTO.md        ← Detailed usage guide
+    ├── HOWTO.html      ← HTML version
+    ├── CHANGES.md      ← Changelog
+    └── CHANGES.html    ← HTML version
+<code></code>`
+<br>
+<h2>Demos Included</h2>
+<br>
+| # | Demo | Scapy Command | Protocol |
+|---|------|--------------|----------|
+| 1 | Your First Packet | <code>IP(dst="...")</code> | IP |
+| 2 | Stack Layers | <code>Ether()/IP()/TCP()</code> | Ether/IP/TCP |
+| 3 | Show Details | <code>.show()</code> | IP/TCP |
+| 4 | One-Line Summary | <code>.summary()</code> | Ether/IP/UDP |
+| 5 | Hex View | <code>hexdump()</code> | IP/TCP |
+| 6 | Explore Fields | <code>ls(TCP)</code> | TCP |
+| 7 | Send & Forget | <code>send()</code> | IP/ICMP |
+| 8 | Send & Wait Reply | <code>sr1()</code> | IP/ICMP |
+| 9 | Sniff Packets | <code>sniff()</code> | Mixed |
+| 10 | TCP 3-Way Handshake | SYN→SYN-ACK→ACK | TCP |
+| 11 | TCP Teardown | FIN/RST | TCP |
+| 12 | UDP Fire & Forget | <code>IP()/UDP()/data</code> | UDP |
+| 13 | ICMP Ping | <code>IP()/ICMP()</code> | ICMP |
+| 14 | DNS Query | <code>IP()/UDP()/DNS()</code> | DNS |
+| 15 | ARP Who-Has | <code>Ether()/ARP()</code> | ARP |
+| 16 | TLS Concept | Encryption visual | TLS |
+<br>
+<h2>Tech Stack</h2>
+<br>
+<li>HTML5 + CSS3 + Vanilla JavaScript</li>
+<li>Zero external dependencies (except Google Fonts)</li>
+<li>No build step, no framework, no server</li>
+<br>
+<h2>Security Policy</h2>
+<br>
+This lab teaches <strong>defensive security only</strong>. It does NOT provide exploit code, attack tools, or offensive techniques. All simulations are educational and safe.
+<br>
+<h2>Values</h2>
+<br>
+<li>Islam-friendly, culturally respectful</li>
+<li>Privacy-first, local-first</li>
+<li>Ethical, educational, and fun</li>
+<li>Inclusive and accessible</li>
+<br>
+---
+<br>
+<em>"Whoever takes a path seeking knowledge, Allah makes easy for him a path to Paradise."</em> 🌟
+<p style="text-align:center; color:#64748b; margin-top:40px;">Scapy Kids Lab v1.1.0 — <a href="../index.html">Back to App</a></p>
+</body>
+</html>

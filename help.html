@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scapy Kids Lab — Help</title>
+<style>
+body { font-family: 'Segoe UI', sans-serif; background: #0a0e1a; color: #e2e8f0; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.8; }
+h1 { color: #2dd4bf; border-bottom: 2px solid #2a3550; padding-bottom: 10px; }
+h2 { color: #f0c040; margin-top: 30px; }
+h3 { color: #38bdf8; }
+code { background: rgba(240,192,64,0.1); color: #f0c040; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+.card { background: #1a2235; border: 1px solid #2a3550; border-radius: 12px; padding: 20px; margin: 15px 0; }
+a { color: #2dd4bf; }
+.bismillah { text-align: center; font-size: 1.3rem; color: #f0c040; opacity: 0.8; margin-bottom: 20px; font-family: serif; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #2a3550; padding: 10px; text-align: left; }
+th { background: #1a2235; color: #2dd4bf; }
+</style>
+</head>
+<body>
+<div class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+<h1>❓ Scapy Kids Lab — Help Guide</h1>
+
+<div class="card">
+<h2>📖 What is Scapy Kids Lab?</h2>
+<p>Scapy Kids Lab is an interactive educational web app that teaches network packet fundamentals through a visual simulation inspired by Python's Scapy library. Everything runs locally in your browser — no real network traffic, no Python required, 100% safe!</p>
+</div>
+
+<h2>🗺️ App Sections</h2>
+<table>
+<tr><th>Section</th><th>Description</th></tr>
+<tr><td>🎬 Demos</td><td>16 interactive protocol demos with step-by-step animations</td></tr>
+<tr><td>📚 Learn</td><td>Educational content about packets, layers, and protocols</td></tr>
+<tr><td>🧪 Lab</td><td>Interactive console — type simulated Scapy commands</td></tr>
+<tr><td>🛡️ Security</td><td>Defensive network security concepts</td></tr>
+<tr><td>🏆 Challenges</td><td>Quizzes and puzzles to test your knowledge</td></tr>
+<tr><td>❓ Help</td><td>This section — FAQ and glossary</td></tr>
+</table>
+
+<h2>🎓 Level System</h2>
+<div class="card">
+<p><strong>🟢 Newb:</strong> Simple analogies, no technical jargon — perfect for beginners (ages 8+).</p>
+<p><strong>🟡 Explorer:</strong> Technical vocabulary introduced with examples — for curious learners.</p>
+<p><strong>🔴 Developer:</strong> Full architecture, RFC references, hex values — for future engineers.</p>
+<p>Switch levels anytime using the level buttons. All demos adapt to your level!</p>
+</div>
+
+<h2>🐍 Scapy Command Reference</h2>
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>IP(dst="...")</code></td><td>Create an IP layer with destination address</td></tr>
+<tr><td><code>TCP(dport=80)</code></td><td>Create a TCP layer targeting port 80</td></tr>
+<tr><td><code>Ether()/IP()/TCP()</code></td><td>Stack layers using the / operator</td></tr>
+<tr><td><code>.show()</code></td><td>Display all fields of a packet</td></tr>
+<tr><td><code>.summary()</code></td><td>One-line packet overview</td></tr>
+<tr><td><code>hexdump(pkt)</code></td><td>Show raw bytes in hexadecimal</td></tr>
+<tr><td><code>ls(TCP)</code></td><td>List all fields of a layer type</td></tr>
+<tr><td><code>send(pkt)</code></td><td>Send packet (no reply expected)</td></tr>
+<tr><td><code>sr1(pkt)</code></td><td>Send and wait for one reply</td></tr>
+<tr><td><code>sniff(count=N)</code></td><td>Capture N packets from the network</td></tr>
+</table>
+
+<h2>📚 Glossary</h2>
+<table>
+<tr><th>Term</th><th>Definition</th></tr>
+<tr><td>Packet</td><td>A unit of data sent across a network, containing headers and payload</td></tr>
+<tr><td>Layer</td><td>A level in the protocol stack (Ethernet, IP, TCP, etc.)</td></tr>
+<tr><td>Header</td><td>Metadata at the start of each layer (addresses, flags, etc.)</td></tr>
+<tr><td>Payload</td><td>The actual data being transmitted</td></tr>
+<tr><td>SYN</td><td>TCP flag to start a connection (Synchronize)</td></tr>
+<tr><td>ACK</td><td>TCP flag to confirm receipt (Acknowledge)</td></tr>
+<tr><td>FIN</td><td>TCP flag to close a connection (Finish)</td></tr>
+<tr><td>RST</td><td>TCP flag to abruptly reset a connection</td></tr>
+<tr><td>TTL</td><td>Time To Live — max hops before packet is dropped</td></tr>
+<tr><td>MAC Address</td><td>Hardware address (Layer 2) — like a device's fingerprint</td></tr>
+<tr><td>IP Address</td><td>Network address (Layer 3) — like a mailing address</td></tr>
+<tr><td>Port</td><td>A number identifying a service (80=HTTP, 443=HTTPS, 53=DNS)</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security — encrypts data in transit</td></tr>
+<tr><td>ARP</td><td>Address Resolution Protocol — maps IP to MAC</td></tr>
+<tr><td>DNS</td><td>Domain Name System — maps names to IP addresses</td></tr>
+<tr><td>ICMP</td><td>Internet Control Message Protocol — ping and error messages</td></tr>
+<tr><td>QoS</td><td>Quality of Service — prioritizing certain traffic</td></tr>
+</table>
+
+<h2>🛡️ Security Ethics</h2>
+<div class="card">
+<p>This lab teaches <strong>defensive security only</strong>. You will learn:</p>
+<p>✅ How protocols work — to understand and protect<br>
+✅ Why encryption matters — to keep data safe<br>
+✅ How to recognize vulnerabilities — to defend against them<br>
+✅ Best practices — for secure network design</p>
+<p>❌ We do NOT teach: exploit creation, attack tools, credential cracking, or any offensive techniques.</p>
+<p><em>"With great knowledge comes great responsibility."</em></p>
+</div>
+
+<p style="text-align:center; color:#64748b; margin-top:40px;">Scapy Kids Lab v1.1.0 — <a href="index.html">Back to App</a></p>
+</body>
+</html>
